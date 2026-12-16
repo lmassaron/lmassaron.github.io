@@ -2,79 +2,206 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaggle - Luca Massaron</title>
+    <title>Kaggle — Luca Massaron</title>
+    <meta name="description" content="Luca Massaron's Kaggle achievements: 15+ years on Kaggle, 2x Kaggle Grandmaster, peak #7 global competitions rank, and top-10 competition solutions.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:title" content="Kaggle — Luca Massaron">
+    <meta property="og:description" content="15+ years on Kaggle, 2x Kaggle Grandmaster, peak #7 worldwide rank, and top competition writeups.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <img src="images/assets/photo.png" alt="Luca Massaron" class="profile-pic">
-            <h1><a href="index.html">Luca Massaron</a></h1>
-            <p class="subtitle">A Kaggle Grandmaster and author of popular books, I build AI to solve complex data challenges in banking, finance, insurance, and beyond, and teach others how to do it.</p>
-            <nav>
-                <ul>
-                    <li><a href="index.html">About</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="talks.html">Talks</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="books.html">Books</a></li>
-                    <li class="active"><a href="kaggle.html">Kaggle</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </aside>
-        <main class="content">
-            <h2>Kaggle Achievements</h2>
-            <div style="display: flex; justify-content: space-around; align-items: center;">
-                <img src="images/kaggle/ranks.jpeg" alt="Kaggle Ranks" style="width: 45%;">
-                <img src="images/kaggle/challenger.jpeg" alt="Kaggle Challenger" style="width: 45%;">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="index.html" class="site-logo">
+                <span class="logo-mark" aria-hidden="true">LM</span>
+                <span>Luca Massaron</span>
+            </a>
+
+            <div class="header-right">
+                <nav class="site-nav" aria-label="Primary">
+                    <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        <span>Menu</span>
+                    </button>
+                    <ul id="site-menu" class="site-menu" popover="auto">
+                        <li><a href="index.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="talks.html">Talks</a></li>
+                        <li><a href="kaggle.html" aria-current="page">Kaggle</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle color theme">
+                    <span class="icon-moon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span class="sr-only">Switch to dark theme</span>
+                    </span>
+                    <span class="icon-sun">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <span class="sr-only">Switch to light theme</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="wrap">
+            <div class="page-header">
+                <h1>Kaggle Achievements</h1>
+                <p>Active on <a href="https://www.kaggle.com/lucamassaron" target="_blank" rel="noopener noreferrer">Kaggle</a> for more than 15 years—2x Kaggle Grandmaster (Competitions &amp; Legacy Notebooks) with a peak global ranking of #7.</p>
             </div>
 
-            <h3>15 Years on Kaggle</h3>
-            <p>Active on Kaggle for more than 15 years—awarded the 15 Years on Kaggle milestone badge on October 26, 2026 (<a href="https://www.linkedin.com/feed/update/urn:li:activity:7520430178314043392/" target="_blank">LinkedIn announcement</a>).</p>
-            <div>
-                <img src="images/kaggle/15_years.jpeg" alt="15 Years on Kaggle Badge" style="max-width: 100%; width: 480px; border-radius: 6px;">
+            <!-- Visual Showcase -->
+            <section class="kaggle-showcase" aria-label="Kaggle badges and rankings">
+                <figure class="span-full">
+                    <img src="images/kaggle/ranks.jpeg" alt="Kaggle Achievements overview showing Competitions Grandmaster (peak #7), Notebooks Grandmaster, and Discussions Grandmaster" fetchpriority="high">
+                    <figcaption>
+                        <span>Kaggle Progression Summary</span>
+                        <a href="https://www.kaggle.com/lucamassaron" target="_blank" rel="noopener noreferrer">View Kaggle Profile &rarr;</a>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="images/kaggle/15_years.jpeg?v=2" alt="15 Years on Kaggle milestone badge awarded October 26, 2026" loading="lazy">
+                    <figcaption>
+                        <span>15 Years on Kaggle (Oct 26, 2026)</span>
+                        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7520430178314043392/" target="_blank" rel="noopener noreferrer">LinkedIn post &rarr;</a>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="images/kaggle/challenger.jpeg" alt="Kaggle Challenger Badge — Top 10 competition rankings" loading="lazy">
+                    <figcaption>
+                        <span>Kaggle Challenger — Top 10 Global Rank</span>
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- Competitions Grandmaster -->
+            <section class="section" aria-labelledby="comp-gm-heading">
+                <div class="section-header">
+                    <h2 id="comp-gm-heading">Competitions Grandmaster</h2>
+                </div>
+                <div class="medal-row">
+                    <span class="medal-pill"><span class="medal-dot medal-dot--gold" aria-hidden="true"></span>5 Gold</span>
+                    <span class="medal-pill"><span class="medal-dot medal-dot--silver" aria-hidden="true"></span>38 Silver</span>
+                    <span class="medal-pill"><span class="medal-dot medal-dot--bronze" aria-hidden="true"></span>46 Bronze</span>
+                </div>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <div class="card-body">
+                            <span class="rank-badge">4th Place · Gold</span>
+                            <h3 class="card-title">The Learning Agency Lab — PII Data Detection</h3>
+                            <p class="card-desc">Developed a model to detect personally identifiable information (PII) in student writing using LLM-powered approaches.</p>
+                            <div class="tag-list">
+                                <a href="https://www.kaggle.com/competitions/pii-detection-removal-from-educational-data/writeups/4th-place-solution-llama3-70b-is-all-you-need" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.82rem;">Solution Writeup &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-body">
+                            <span class="rank-badge">6th Place · Gold</span>
+                            <h3 class="card-title">KDD Cup 2014 — Predicting Excitement at DonorsChoose.org</h3>
+                            <p class="card-desc">Predicted which classroom project proposals submitted by teachers to DonorsChoose.org would excite donors.</p>
+                            <div class="tag-list"><span class="tag-chip">Private solution</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-body">
+                            <span class="rank-badge">7th Place · Gold</span>
+                            <h3 class="card-title">PetFinder.my Adoption Prediction</h3>
+                            <p class="card-desc">Multimodal (tabular + image + text) competition predicting how quickly a shelter pet is adopted based on its listing profile.</p>
+                            <div class="tag-list">
+                                <a href="https://www.kaggle.com/competitions/petfinder-adoption-prediction/writeups/we-need-a-fulltime-job-7th-place-solution-summary" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.82rem;">Writeup &rarr;</a>
+                                <a href="https://github.com/lmassaron/petfinder_7th_place_solution" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.82rem;">GitHub Repo &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-body">
+                            <span class="rank-badge">9th Place · Gold</span>
+                            <h3 class="card-title">Dogs vs. Cats</h3>
+                            <p class="card-desc">Classic computer vision benchmark distinguishing between images of dogs and cats.</p>
+                            <div class="tag-list">
+                                <a href="https://www.kaggle.com/competitions/dogs-vs-cats/discussion/6984#38264" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.82rem;">Solution Discussion &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-body">
+                            <span class="rank-badge">10th Place · Gold</span>
+                            <h3 class="card-title">Belkin Energy Disaggregation Competition</h3>
+                            <p class="card-desc">Built algorithms to disaggregate a household's total electrical consumption into individual appliance-level signals.</p>
+                            <div class="tag-list"><span class="tag-chip">Private solution</span></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Notebooks Legacy Grandmaster -->
+            <section class="section" aria-labelledby="notebooks-gm-heading">
+                <div class="section-header">
+                    <h2 id="notebooks-gm-heading">Notebooks Legacy Grandmaster</h2>
+                </div>
+                <div class="medal-row">
+                    <span class="medal-pill"><span class="medal-dot medal-dot--gold" aria-hidden="true"></span>10 Gold</span>
+                    <span class="medal-pill"><span class="medal-dot medal-dot--silver" aria-hidden="true"></span>14 Silver</span>
+                    <span class="medal-pill"><span class="medal-dot medal-dot--bronze" aria-hidden="true"></span>33 Bronze</span>
+                </div>
+                <div class="email-box">
+                    <div>
+                        <h3>Kaggle Public Notebooks Archive</h3>
+                        <p>Explore my curated collection of public competition notebooks, tutorials, and starter pipelines on GitHub.</p>
+                    </div>
+                    <a href="https://github.com/lmassaron/kaggle_public_notebooks" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Browse Notebooks Repo &rarr;</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p class="footer-copy">&copy; 2026 Luca Massaron · Data Scientist, Author &amp; Kaggle Grandmaster</p>
+            <div class="footer-socials" aria-label="Social links">
+                <a href="https://github.com/lmassaron" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/lmassaron/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="https://www.kaggle.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>
+                </a>
+                <a href="https://medium.com/@lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                </a>
+                <a href="https://x.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://scholar.google.com/citations?hl=it&user=0fD-fCIAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                </a>
             </div>
+        </div>
+    </footer>
 
-            <h3>Competitions Grandmaster</h3>
-            <p>5 gold, 38 silver, and 46 bronze medals.</p>
-
-            <h3>Top Ranked Competitions</h3>
-            <ul>
-                <li>
-                    <strong>Belkin Energy Disaggregation Competition (10th place)</strong>
-                    <p>A competition to build algorithms that can disaggregate a household's total energy consumption into individual appliance-level data.</p>
-                    <p><em>Solution not publicly available.</em></p>
-                </li>
-                <li>
-                    <strong>Dogs vs. Cats (9th place)</strong>
-                    <p>A classic computer vision competition to distinguish between images of dogs and cats.</p>
-                    <p><a href="https://www.kaggle.com/competitions/dogs-vs-cats/discussion/6984#38264" target="_blank">Solution discussion</a></p>
-                </li>
-                <li>
-                    <strong>PetFinder.my Adoption Prediction (7th place)</strong>
-                    <p>A multimodal (tabular + images) competition to predict how quickly a pet is adopted based on its profile.</p>
-                    <p><a href="https://www.kaggle.com/competitions/petfinder-adoption-prediction/writeups/we-need-a-fulltime-job-7th-place-solution-summary" target="_blank">Solution discussion</a></p>
-                    <p><a href="https://github.com/lmassaron/petfinder_7th_place_solution" target="_blank">Complete solution presentation and analysis</a></p>
-                </li>
-                <li>
-                    <strong>KDD Cup 2014 - Predicting Excitement at DonorsChoose.org (6th place)</strong>
-                    <p>A competition to predict which project proposals submitted by teachers to DonorsChoose.org will excite donors.</p>
-                    <p><em>Solution not publicly available.</em></p>
-                </li>
-                <li>
-                    <strong>The Learning Agency Lab - PII Data Detection (4th place)</strong>
-                    <p>A competition to develop a model that detects personally identifiable information (PII) in student writing.</p>
-                    <p><a href="https://www.kaggle.com/competitions/pii-detection-removal-from-educational-data/writeups/4th-place-solution-llama3-70b-is-all-you-need" target="_blank">Solution discussion</a></p>
-                </li>
-            </ul>
-
-            <h3>Notebooks Legacy Grandmaster</h3>
-            <p>10 gold, 14 silver, and 33 bronze medals.</p>
-            <p>For more details on my notebooks, please visit my <a href="https://github.com/lmassaron/kaggle_public_notebooks" target="_blank">Kaggle Public Notebooks repository</a>.</p>
-
-        </main>
-    </div>
+    <script src="main.js" defer></script>
 </body>
 </html>

@@ -2,42 +2,276 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luca Massaron</title>
+    <title>Luca Massaron — Data Scientist, Author, Kaggle Grandmaster &amp; GDE</title>
+    <meta name="description" content="Luca Massaron is a Lead Data Scientist at Klarna, 2x Kaggle Grandmaster (15+ years on Kaggle), Google Developer Expert in ML, and author of 17 books including Fine-Tuning Large and Small Language Models.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="canonical" href="https://lmassaron.github.io/">
+
+    <meta property="og:title" content="Luca Massaron — Data Scientist, Author &amp; Kaggle Grandmaster">
+    <meta property="og:description" content="Lead Data Scientist at Klarna, 2x Kaggle Grandmaster, Google Developer Expert in ML, and author of 17 books on AI, ML, and Data Science.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lmassaron.github.io/">
+    <meta property="og:image" content="https://lmassaron.github.io/images/assets/photo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:creator" content="@lucamassaron">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Luca Massaron",
+      "url": "https://lmassaron.github.io/",
+      "image": "https://lmassaron.github.io/images/assets/photo.png",
+      "jobTitle": "Lead Data Scientist (Data Science Manager)",
+      "worksFor": { "@type": "Organization", "name": "Klarna" },
+      "sameAs": [
+        "https://www.linkedin.com/in/lmassaron/",
+        "https://github.com/lmassaron",
+        "https://www.kaggle.com/lucamassaron",
+        "https://medium.com/@lucamassaron",
+        "https://x.com/lucamassaron",
+        "https://scholar.google.com/citations?hl=it&user=0fD-fCIAAAAJ"
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <img src="images/assets/photo.png" alt="Luca Massaron" class="profile-pic">
-            <h1><a href="index.html">Luca Massaron</a></h1>
-            <p class="subtitle">A Kaggle Grandmaster and author of popular books, I build AI to solve complex data challenges in banking, finance, insurance, and beyond, and teach others how to do it.</p>
-            <nav>
-                <ul>
-                    <li class="active"><a href="index.html">About</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="talks.html">Talks</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="books.html">Books</a></li>
-                    <li><a href="kaggle.html">Kaggle</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </aside>
-        <main class="content">
-            <h2>About Me</h2>
-            <p>
-I am an Italian data scientist, author, and Google Developer Expert known for my expertise in machine learning, statistical analysis, and AI. I am also a highly ranked participant in Kaggle, a platform for data science and machine learning competitions. 
-            </p>
-            <p>Key highlights of my career include:</p>
-            <ul>
-                <li><strong>Industry experience:</strong> With more than two decades of professional experience, I have worked across various industries, including finance, insurance, telecommunications, and advertising. I currently serve as a Lead Data Scientist (Data Science Manager) in Klarna, operating in the Italian branch.</li>
-                <li><strong>Author:</strong> I have authored or co-authored over 15 popular books on data science, machine learning, and AI for Wiley, Manning, and Packt Publishing. These include multiple editions of the For Dummies series (such as Artificial Intelligence For Dummies, Machine Learning For Dummies, and Deep Learning For Dummies) as well as <em>Fine-Tuning Large and Small Language Models</em> (Wiley).</li>
-                <li><strong>Kaggle Grandmaster:</strong> Active on Kaggle for over 15 years, I am a 2x Kaggle Grandmaster (competitions Grandmaster) and previously held a top-ten worldwide rank in the platform's competitions. I have won numerous gold and silver medals throughout my participation.</li>
-                <li><strong>Google Developer Expert (GDE):</strong> I am a recognized Google Developer Expert in Machine Learning, a title given to individuals who are deeply knowledgeable about Google's technologies and passionate about sharing their expertise with the community.</li>
-                <li><strong>Educator and mentor:</strong> I have presented at meetups and conferences, taught university courses and bootcamps, and mentored emerging data scientists through programs like the KaggleX BIPOC Mentorship Program.</li>
-            </ul>
-        </main>
-    </div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="index.html" class="site-logo">
+                <span class="logo-mark" aria-hidden="true">LM</span>
+                <span>Luca Massaron</span>
+            </a>
+
+            <div class="header-right">
+                <nav class="site-nav" aria-label="Primary">
+                    <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        <span>Menu</span>
+                    </button>
+                    <ul id="site-menu" class="site-menu" popover="auto">
+                        <li><a href="index.html" aria-current="page">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="talks.html">Talks</a></li>
+                        <li><a href="kaggle.html">Kaggle</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle color theme">
+                    <span class="icon-moon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span class="sr-only">Switch to dark theme</span>
+                    </span>
+                    <span class="icon-sun">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <span class="sr-only">Switch to light theme</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="wrap">
+            <!-- Hero -->
+            <section class="hero" aria-label="Introduction">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow">Applied AI · Machine Learning · LLMs</span>
+                    <h1>Luca Massaron</h1>
+                    <p class="hero-lead">
+                        Italian data scientist, author of 17 books, 2x Kaggle Grandmaster, and Google Developer Expert in Machine Learning. I build AI to solve complex data challenges in banking, finance, insurance, and beyond—and teach others how to do it.
+                    </p>
+                    <div class="badge-row">
+                        <span class="badge-pill badge-pill--accent">Klarna · Lead Data Scientist</span>
+                        <span class="badge-pill">2x Kaggle Grandmaster (Peak #7)</span>
+                        <span class="badge-pill">Google Developer Expert (ML)</span>
+                        <span class="badge-pill">15+ Years on Kaggle</span>
+                        <span class="badge-pill">Book Author</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="books.html" class="btn btn-primary">Explore Books</a>
+                        <a href="blog.html" class="btn btn-secondary">Read Articles</a>
+                        <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <img src="images/assets/photo.png" alt="Luca Massaron" class="hero-portrait" width="210" height="210" fetchpriority="high">
+                </div>
+            </section>
+
+            <!-- Impact Strip -->
+            <section class="stats-grid" aria-label="Key milestones">
+                <div class="stat-card">
+                    <div class="stat-value">17</div>
+                    <div class="stat-label">Published AI &amp; ML Books</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15+ yrs</div>
+                    <div class="stat-label">Active on Kaggle</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">#7</div>
+                    <div class="stat-label">Peak Global Kaggle Rank</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">20+ yrs</div>
+                    <div class="stat-label">Industry Data Science</div>
+                </div>
+            </section>
+
+            <!-- Latest Book Spotlight -->
+            <section class="section" aria-labelledby="latest-book-heading">
+                <div class="section-header">
+                    <h2 id="latest-book-heading">Latest Book</h2>
+                    <a href="books.html" class="section-link">All 17 books &rarr;</a>
+                </div>
+                <article class="spotlight-card">
+                    <img src="images/books/finetuning_llm01.jpg" alt="Fine-Tuning Large and Small Language Models cover" class="spotlight-cover" width="155" height="194" loading="lazy">
+                    <div class="spotlight-body">
+                        <span class="hero-eyebrow">New Release · Wiley 2026</span>
+                        <h3>Fine-Tuning Large and Small Language Models</h3>
+                        <p class="spotlight-meta">By Luca Massaron · Foreword by Gus Martins (Product Manager, Google DeepMind)</p>
+                        <p>
+                            A hands-on guide to customizing open-source large and small language models for domain-specific tasks—covering when to fine-tune vs. RAG and prompting, synthetic data generation, PEFT (LoRA and QLoRA), evaluation, and production deployment.
+                        </p>
+                        <div class="tag-list" style="margin-block-end: 1.15rem;">
+                            <span class="tag-chip">LoRA / QLoRA</span>
+                            <span class="tag-chip">Hugging Face</span>
+                            <span class="tag-chip">Gemma</span>
+                            <span class="tag-chip">Llama</span>
+                            <span class="tag-chip">Qwen</span>
+                            <span class="tag-chip">Phi</span>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="https://www.wiley.com/en-us/fine-tuning-large-and-small-language-models-p-9781394430970" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on Wiley</a>
+                            <a href="books.html" class="btn btn-secondary">Browse Full Bibliography</a>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Latest Articles -->
+            <section class="section" aria-labelledby="latest-articles-heading">
+                <div class="section-header">
+                    <h2 id="latest-articles-heading">Latest Articles</h2>
+                    <a href="blog.html" class="section-link">All articles &rarr;</a>
+                </div>
+                <div class="card-grid card-grid--3">
+                    <article class="card">
+                        <a href="https://medium.com/@lucamassaron/from-128ms-to-3-27ms-running-native-pytorch-on-google-cloud-tpus-with-torchtpu-2243d0eb5742" target="_blank" rel="noopener noreferrer" class="card-media">
+                            <img src="images/blog/31.png" alt="TorchTPU latency benchmark" loading="lazy">
+                        </a>
+                        <div class="card-body">
+                            <div class="card-meta">Nov 19, 2026</div>
+                            <h3 class="card-title"><a href="https://medium.com/@lucamassaron/from-128ms-to-3-27ms-running-native-pytorch-on-google-cloud-tpus-with-torchtpu-2243d0eb5742" target="_blank" rel="noopener noreferrer">From 128ms to 3.27ms: Running Native PyTorch on Google Cloud TPUs with TorchTPU</a></h3>
+                            <p class="card-desc">Running native PyTorch models on Google Cloud TPUs with TorchTPU, eliminating PyTorch/XLA friction and cutting latency by ~39x.</p>
+                            <div class="tag-list">
+                                <span class="tag-chip">PyTorch</span>
+                                <span class="tag-chip">Cloud TPU</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <a href="https://medium.com/@lucamassaron/building-a-local-autonomous-coding-agent-for-the-gemma-4-developer-agent-competition-8bdd188e80ce" target="_blank" rel="noopener noreferrer" class="card-media">
+                            <img src="images/blog/30.png" alt="Gemma 4 Developer Agent Competition" loading="lazy">
+                        </a>
+                        <div class="card-body">
+                            <div class="card-meta">Oct 19, 2026</div>
+                            <h3 class="card-title"><a href="https://medium.com/@lucamassaron/building-a-local-autonomous-coding-agent-for-the-gemma-4-developer-agent-competition-8bdd188e80ce" target="_blank" rel="noopener noreferrer">Building a Local Autonomous Coding Agent for the Gemma 4 Developer Agent Competition</a></h3>
+                            <p class="card-desc">Inside the SWE-bench-style harness, starter-kit pitfalls, and building a working local coding agent baseline on Kaggle.</p>
+                            <div class="tag-list">
+                                <span class="tag-chip">Gemma 4</span>
+                                <span class="tag-chip">Agents</span>
+                                <span class="tag-chip">Kaggle</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <a href="https://medium.com/@lucamassaron/from-tpu-silicon-to-the-browser-shipping-a-jax-model-to-the-edge-with-jax2tf-and-tflite-21e20fe245e5" target="_blank" rel="noopener noreferrer" class="card-media">
+                            <img src="images/blog/29.png" alt="Shipping a JAX Model to the Edge" loading="lazy">
+                        </a>
+                        <div class="card-body">
+                            <div class="card-meta">Oct 18, 2026</div>
+                            <h3 class="card-title"><a href="https://medium.com/@lucamassaron/from-tpu-silicon-to-the-browser-shipping-a-jax-model-to-the-edge-with-jax2tf-and-tflite-21e20fe245e5" target="_blank" rel="noopener noreferrer">From TPU Silicon to the Browser: Shipping a JAX Model to the Edge with jax2tf and TFLite</a></h3>
+                            <p class="card-desc">End-to-end tutorial on training a JAX model on Cloud TPUs, converting via jax2tf, quantizing with TFLite, and running in-browser.</p>
+                            <div class="tag-list">
+                                <span class="tag-chip">JAX</span>
+                                <span class="tag-chip">TFLite</span>
+                                <span class="tag-chip">Edge AI</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Career Highlights -->
+            <section class="section" aria-labelledby="career-heading">
+                <div class="section-header">
+                    <h2 id="career-heading">Career Highlights</h2>
+                </div>
+                <div class="highlight-grid">
+                    <div class="highlight-card">
+                        <h3>Industry Experience</h3>
+                        <p>Over two decades of professional experience across finance, insurance, telecommunications, and advertising. Currently serving as a Lead Data Scientist (Data Science Manager) at Klarna in Italy.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h3>Technical Author</h3>
+                        <p>Authored or co-authored 17 books on data science, machine learning, and AI for Wiley, Manning, and Packt—including the <em>For Dummies</em> AI/ML series, <em>The Kaggle Book</em>, and <em>Fine-Tuning Large and Small Language Models</em>.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h3>Kaggle Grandmaster</h3>
+                        <p>Active on Kaggle for over 15 years, 2x Kaggle Grandmaster (Competitions &amp; Legacy Notebooks), peak #7 worldwide ranking, with 5 gold and 38 silver competition medals.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h3>Google Developer Expert &amp; Mentor</h3>
+                        <p>Recognized Google Developer Expert (GDE) in Machine Learning. Regular conference speaker, university lecturer, and mentor through programs including the KaggleX BIPOC Mentorship Program.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p class="footer-copy">&copy; 2026 Luca Massaron · Data Scientist, Author &amp; Kaggle Grandmaster</p>
+            <div class="footer-socials" aria-label="Social links">
+                <a href="https://github.com/lmassaron" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/lmassaron/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="https://www.kaggle.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>
+                </a>
+                <a href="https://medium.com/@lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                </a>
+                <a href="https://x.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://scholar.google.com/citations?hl=it&user=0fD-fCIAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js" defer></script>
 </body>
 </html>

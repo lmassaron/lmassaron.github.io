@@ -2,259 +2,494 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Books - Luca Massaron</title>
+    <title>Books — Luca Massaron</title>
+    <meta name="description" content="17 books on AI, machine learning, LLMs, and data science authored or co-authored by Luca Massaron for Wiley, Manning, and Packt.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:title" content="Books — Luca Massaron">
+    <meta property="og:description" content="Complete bibliography of 17 books on AI, machine learning, LLMs, and data science.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <img src="images/assets/photo.png" alt="Luca Massaron" class="profile-pic">
-            <h1><a href="index.html">Luca Massaron</a></h1>
-            <p class="subtitle">A Kaggle Grandmaster and author of popular books, I build AI to solve complex data challenges in banking, finance, insurance, and beyond, and teach others how to do it.</p>
-            <nav>
-                <ul>
-                    <li><a href="index.html">About</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="talks.html">Talks</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li class="active"><a href="books.html">Books</a></li>
-                    <li><a href="kaggle.html">Kaggle</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </aside>
-        <main class="content">
-            <h2>Books</h2>
-            <div class="book-list">
-                <div class="book-entry">
-                    <h3>Fine-Tuning Large and Small Language Models</h3>
-                    <p><strong>Authors:</strong> Luca Massaron (Foreword by Gus Martins)</p>
-                    <p><strong>Publisher:</strong> Wiley, 2026</p>
-                    <div class="book-covers">
-                        <img src="images/books/finetuning_llm01.jpg" alt="Fine-Tuning Large and Small Language Models">
-                    </div>
-                    <p><strong>Summary:</strong> A hands-on guide to customizing open-source large and small language models for domain-specific tasks—covering fine-tuning vs. RAG and prompting, synthetic data generation, PEFT (LoRA and QLoRA), evaluation, and production deployment.</p>
-                    <p><strong>Tech:</strong> Python, Hugging Face (PEFT, TRL, bitsandbytes), LoRA, QLoRA, Llama, Gemma, Qwen, Phi.</p>
-                    <p><strong>Translations:</strong> -</p>
-                    <p><strong>Ratings and Reviews:</strong> <a href="https://www.wiley.com/en-us/fine-tuning-large-and-small-language-models-p-9781394430970" target="_blank">Wiley</a></p>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="index.html" class="site-logo">
+                <span class="logo-mark" aria-hidden="true">LM</span>
+                <span>Luca Massaron</span>
+            </a>
+
+            <div class="header-right">
+                <nav class="site-nav" aria-label="Primary">
+                    <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        <span>Menu</span>
+                    </button>
+                    <ul id="site-menu" class="site-menu" popover="auto">
+                        <li><a href="index.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="books.html" aria-current="page">Books</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="talks.html">Talks</a></li>
+                        <li><a href="kaggle.html">Kaggle</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle color theme">
+                    <span class="icon-moon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span class="sr-only">Switch to dark theme</span>
+                    </span>
+                    <span class="icon-sun">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <span class="sr-only">Switch to light theme</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="wrap" data-filter-root>
+            <div class="page-header">
+                <h1>Books</h1>
+                <p>17 books on artificial intelligence, machine learning, language models, and data science published by Wiley, Manning, and Packt—translated into multiple languages worldwide.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-pills" role="group" aria-label="Filter books by publisher">
+                    <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (17)</button>
+                    <button type="button" class="filter-pill" data-filter="wiley" aria-pressed="false">Wiley</button>
+                    <button type="button" class="filter-pill" data-filter="packt" aria-pressed="false">Packt</button>
+                    <button type="button" class="filter-pill" data-filter="manning" aria-pressed="false">Manning</button>
                 </div>
-                <div class="book-entry">
-                    <h3>Machine Learning for Tabular Data: XGBoost, Deep Learning, and AI</h3>
-                    <p><strong>Authors:</strong> Mark Ryan, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Manning, 2025</p>
-                    <div class="book-covers">
-                        <img src="images/books/ML_tabular01.jpg" alt="Machine Learning for Tabular Data">
-                    </div>
-                    <p><strong>Summary:</strong> Highly relevant for real-world business problems where structured (tabular) data is king. It bridges the gap between traditional tree-based models and modern deep learning for tables.</p>
-                    <p><strong>Tech:</strong> XGBoost, LightGBM, CatBoost, Deep Learning (TabNet, Neural Networks), TensorFlow, PyTorch, Vertex AI.</p>
-                    <p><strong>Translations:</strong> Chinese, Russian</p>
-                    <p><strong>Ratings and Reviews:</strong> 4.5 Amazon | 4.00 Goodreads</p>
-                </div>
-                <div class="book-entry">
-                    <h3>The Kaggle Workbook: Self-learning exercises and valuable insights for Kaggle data science competitions</h3>
-                    <p><strong>Authors:</strong> Konrad Banachewicz, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Packt, 2023</p>
-                    <div class="book-covers">
-                        <img src="images/books/kworkbook01.jpg" alt="The Kaggle Workbook">
-                        <img src="images/books/kworkbook02.jpg" alt="The Kaggle Workbook - Japanese">
-                    </div>
-                    <p><strong>Summary:</strong> A practical companion to The Kaggle Book, offering hands-on exercises to practice the "grandmaster" techniques used in competitive data science.</p>
-                    <p><strong>Tech:</strong> Python, Jupyter Notebooks, Kaggle API, Scikit-learn, Pandas.</p>
-                    <p><strong>Translations:</strong> Japanese</p>
-                    <p><strong>Ratings and Reviews:</strong> 4.2 Amazon | 4.63 Goodreads</p>
-                </div>
-                <div class="book-entry">
-                    <h3>The Kaggle Book, 2nd ed</h3>
-                    <p><strong>Authors:</strong> Luca Massaron, Bojan Tunguz, Konrad Banachewicz</p>
-                    <p><strong>Publisher:</strong> Packt, 2022, 2025</p>
-                    <div class="book-covers">
-                        <img src="images/books/kbook00.jpg" alt="The Kaggle Book 2nd ed">
-                        <img src="images/books/kbook01.jpg" alt="The Kaggle Book">
-                        <img src="images/books/kbook02.jpg" alt="The Kaggle Book - Japanese">
-                        <img src="images/books/kbook03.jpg" alt="The Kaggle Book - Korean">
-                        <img src="images/books/kbook04.jpg" alt="The Kaggle Book - Russian">
-                    </div>
-                    <p><strong>Summary:</strong> Considered the definitive guide to competitive machine learning, condensing the knowledge of Grandmasters into strategies for feature engineering, validation, and ensembling.</p>
-                    <p><strong>Tech:</strong> Python, XGBoost, LightGBM, CatBoost, Autoencoders, CNNs, RNNs, Kaggle platform.</p>
-                    <p><strong>Translations:</strong> Japanese, Korean, Russian</p>
-                    <p><strong>Ratings and Reviews:</strong> 4.4 Amazon | 4.27 Goodreads</p>
-                </div>
-                <div class="book-entry">
-                    <h3>Machine Learning Using TensorFlow Cookbook</h3>
-                    <p><strong>Authors:</strong> Alexia Audevart, Konrad Banachewicz, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Packt, 2021</p>
-                    <div class="book-covers">
-                         <img src="images/books/mltf01.jpg" alt="Machine Learning Using TensorFlow Cookbook">
-                    </div>
-                    <p><strong>Summary:</strong> A "recipe-based" guide to solving specific ML problems using the TensorFlow framework, useful for developers who need quick, copy-pasteable solutions.</p>
-                    <p><strong>Tech:</strong> Python, TensorFlow 2.x, Keras, CNNs, RNNs, Reinforcement Learning.</p>
-                    <p><strong>Translations:</strong> - </p>
-                    <p><strong>Ratings and Reviews:</strong> ... </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Data Science Programming All-In-One For Dummies</h3>
-                    <p><strong>Authors:</strong> John Paul Mueller, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Wiley, 2020</p>
-                    <div class="book-covers">
-                        <img src="images/books/allone01.jpg" alt="Data Science Programming All-In-One For Dummies">
-                    </div>
-                    <p><strong>Summary:</strong> A comprehensive entry-level compendium that combines multiple "books" into one, covering the entire data science pipeline from math to coding.</p>
-                    <p><strong>Tech:</strong> Python, R, SQL, Matplotlib, Scikit-learn.</p>
-                    <p><strong>Translations:</strong> - </p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Marketing Artificial Intelligence (AI) for dummies</h3>
-                    <p><strong>Authors:</strong> Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Wiley / Dataiku, 2019</p>
-                    <div class="book-covers">
-                        <img src="images/books/mkt.jpg" alt="Marketing AI For Dummies">
-                    </div>
-                    <p><strong>Summary:</strong> Bridging the gap between technical AI and marketing strategy, this is relevant for stakeholders who need to understand how to apply ML to customer segmentation and churn.</p>
-                    <p><strong>Tech:</strong> AI Concepts, Predictive Analytics, Customer Clustering (High-level conceptual focus).</p>
-                    <p><strong>Translations:</strong> - </p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Deep Learning For Dummies</h3>
-                    <p><strong>Authors:</strong> John Paul Mueller, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Wiley, 2019</p>
-                    <div class="book-covers">
-                        <img src="images/books/deep01.jpg" alt="Deep Learning For Dummies">
-                        <img src="images/books/deep02.jpg" alt="Deep Learning For Dummies - German">
-                    </div>
-                    <p><strong>Summary:</strong> Demystifies deep neural networks for beginners, making complex topics like backpropagation and convolutions accessible without heavy math.</p>
-                    <p><strong>Tech:</strong> Python, Keras, TensorFlow, PyTorch, Neural Networks.</p>
-                    <p><strong>Translations:</strong> German</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Artificial Intelligence For Dummies, 3rd ed</h3>
-                    <p><strong>Authors:</strong> John Paul Mueller, Luca Massaron, Stephanie Diamond</p>
-                    <p><strong>Publisher:</strong> Wiley, 2018, 2021, 2024</p>
-                    <div class="book-covers">
-                        <img src="images/books/ai03.jpg" alt="Artificial Intelligence For Dummies 3rd ed">
-                        <img src="images/books/ai04.jpg" alt="Artificial Intelligence For Dummies - German">
-                        <img src="images/books/ai05.jpg" alt="Artificial Intelligence For Dummies - Italian">
-                        <img src="images/books/ai06.jpg" alt="Artificial Intelligence For Dummies - Russian">
-                    </div>
-                    <p><strong>Summary:</strong> A foundational overview of what AI actually is (vs. the hype), covering its history, uses, and ethical implications. The 2024 edition includes Generative AI updates.</p>
-                    <p><strong>Tech:</strong> AI Concepts, Logic, Search Algorithms, Generative AI (LLMs).</p>
-                    <p><strong>Translations:</strong> -</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Tensorflow Deep Learning Projects</h3>
-                    <p><strong>Authors:</strong> Alexia Audevart, Pierre Geurts, et al.</p>
-                    <p><strong>Publisher:</strong> Packt, 2018</p>
-                    <div class="book-covers">
-                        <img src="images/books/tf_prj00.jpg" alt="Tensorflow Deep Learning Projects">
-                        <img src="images/books/tf_prj01.jpg" alt="Tensorflow Deep Learning Projects">
-                        <img src="images/books/tf_prj02.jpg" alt="Tensorflow Deep Learning Projects - Korean">
-                    </div>
-                    <p><strong>Summary:</strong> Project-based learning for those who prefer "learning by doing." It builds roughly 10 different apps to demonstrate TF capabilities.</p>
-                    <p><strong>Tech:</strong> Python, TensorFlow 1.x (Legacy), Keras, CNNs, GANs.</p>
-                    <p><strong>Translations:</strong> Korean</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Python Programming, B&N Edition</h3>
-                    <p><strong>Authors:</strong> John Paul Mueller, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Wiley, 2017</p>
-                    <div class="book-covers">
-                        <img src="images/books/pythprog01.jpg" alt="Python Programming">
-                    </div>
-                    <p><strong>Summary:</strong> A guide to learn for learning procedural, object- oriented, imperative, and functional programming styles using powerful programming language, it shows how to take advantage of Python programming to acquire, organize, process, and analyze large amounts of information</p>
-                    <p><strong>Tech:</strong> Python, Data Structures.</p>
-                    <p><strong>Translations:</strong> -</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Algorithms For Dummies, 2nd ed</h3>
-                    <p><strong>Authors:</strong> John Paul Mueller, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Wiley, 2017, 2022</p>
-                    <div class="book-covers">
-                        <img src="images/books/algo02.jpg" alt="Algorithms For Dummies 2nd ed">
-                    </div>
-                    <p><strong>Summary:</strong> Essential for understanding the logic behind the code. It covers sorting, searching, and graph algorithms which are often asked in technical interviews.</p>
-                    <p><strong>Tech:</strong> Python, Algorithmic Logic, Big O Notation, Data Structures.</p>
-                    <p><strong>Translations:</strong> German, French</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Machine Learning For Dummies, 3rd ed</h3>
-                    <p><strong>Authors:</strong> John Paul Mueller, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Wiley, 2016, 2021, 2025</p>
-                    <div class="book-covers">
-                        <img src="images/books/mld01.jpg" alt="Machine Learning For Dummies 1st ed">
-                        <img src="images/books/mld02.jpg" alt="Machine Learning For Dummies 2nd ed">
-                        <img src="images/books/mld03.jpg" alt="Machine Learning For Dummies 3rd ed">
-                        <img src="images/books/mld05.jpg" alt="Machine Learning For Dummies Italian">
-                        <img src="images/books/mld06.jpg" alt="Machine Learning For Dummies Dutch">
-                    </div>
-                    <p><strong>Summary:</strong> One of the most popular introductory books for ML, focusing on making the math approachable and the coding practical.</p>
-                    <p><strong>Tech:</strong> Python, R, Scikit-learn.</p>
-                    <p><strong>Translations:</strong> German, French, Dutch, Portoguese</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Large Scale Machine Learning with Python</h3>
-                    <p><strong>Authors:</strong> Bastiaan Sjardin, Luca Massaron, et al.</p>
-                    <p><strong>Publisher:</strong> Packt, 2016</p>
-                    <div class="book-covers">
-                        <img src="images/books/scale01.jpg" alt="Large Scale Machine Learning with Python">
-                    </div>
-                    <p><strong>Summary:</strong> Focuses on the crucial problem of "Big Data"—how to scale ML models when the dataset doesn't fit in memory.</p>
-                    <p><strong>Tech:</strong> Python, Scikit-learn (out-of-core learning), Spark, Hadoop, MapReduce.</p>
-                    <p><strong>Translations:</strong> Korean</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Regression Analysis with Python</h3>
-                    <p><strong>Authors:</strong> Luca Massaron, Alberto Boschetti</p>
-                    <p><strong>Publisher:</strong> Packt, 2016</p>
-                    <div class="book-covers">
-                        <img src="images/books/reg01.jpg" alt="Regression Analysis with Python">
-                    </div>
-                    <p><strong>Summary:</strong> a Deep dive into the most fundamental statistical technique. Useful for those specializing in financial forecasting or strictly numerical analysis.</p>
-                    <p><strong>Tech:</strong> Python, Statsmodels, Scikit-learn, Pandas.</p>
-                    <p><strong>Translations:</strong> -</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Python for Data Science For Dummies, 3rd ed</h3>
-                    <p><strong>Authors:</strong> John Paul Mueller, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Wiley, 2015, 2019, 2023</p>
-                    <div class="book-covers">
-                        <img src="images/books/pfds01.jpg" alt="Python for Data Science For Dummies 1st ed">
-                        <img src="images/books/pfds02.jpg" alt="Python for Data Science For Dummies 2nd ed">
-                        <img src="images/books/pfds03.jpg" alt="Python for Data Science For Dummies 3rd ed">
-                        <img src="images/books/pfds04.jpg" alt="Python for Data Science For Dummies - German">
-                    </div>
-                    <p><strong>Summary:</strong> The standard starting point for non-programmers entering data science. The 2023 edition is updated for modern libraries.</p>
-                    <p><strong>Tech:</strong> Python, Google Colab, Anaconda, Matplotlib, Pandas.</p>
-                    <p><strong>Translations:</strong> German</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
-                </div>
-                <div class="book-entry">
-                    <h3>Python Data Science Essentials, 3rd ed</h3>
-                    <p><strong>Authors:</strong> Alberto Boschetti, Luca Massaron</p>
-                    <p><strong>Publisher:</strong> Packt, 2015, 2016, 2018</p>
-                    <div class="book-covers">
-                        <img src="images/books/pyds00.png" alt="Python Data Science Essentials 1st ed">
-                        <img src="images/books/pyds01.jpg" alt="Python Data Science Essentials 1st ed">
-                        <img src="images/books/pyds02.jpg" alt="Python Data Science Essentials 2nd ed">
-                        <img src="images/books/pyds03.jpg" alt="Python Data Science Essentials 3rd ed">
-                        <img src="images/books/pyds05.jpg" alt="Python Data Science Essentials Chinese">
-                    </div>
-                    <p><strong>Summary:</strong> A concise reference for intermediate practitioners who want to set up a robust data science environment and workflow quickly.</p>
-                    <p><strong>Tech:</strong> Python, Jupyter, Scikit-learn, NLTK, OpenCV.</p>
-                    <p><strong>Translations:</strong> Chinese</p>
-                    <p><strong>Ratings and Reviews:</strong> </p>
+                <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="search" class="search-input" placeholder="Search books..." aria-label="Search books" data-filter-search>
                 </div>
             </div>
-        </main>
-    </div>
+
+            <div class="book-stack">
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Fine-Tuning Large and Small Language Models</h3>
+                        <span class="book-publisher-badge">Wiley · 2026</span>
+                    </div>
+                    <p class="book-authors">Luca Massaron (Foreword by Gus Martins)</p>
+                    <div class="book-covers">
+                        <img src="images/books/finetuning_llm01.jpg" alt="Fine-Tuning Large and Small Language Models" fetchpriority="high">
+                    </div>
+                    <p class="book-summary">A hands-on guide to customizing open-source large and small language models for domain-specific tasks—covering fine-tuning vs. RAG and prompting, synthetic data generation, PEFT (LoRA and QLoRA), evaluation, and production deployment.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Hugging Face (PEFT, TRL, bitsandbytes)</span>
+                        <span class="tag-chip">LoRA / QLoRA</span>
+                        <span class="tag-chip">Llama</span>
+                        <span class="tag-chip">Gemma</span>
+                        <span class="tag-chip">Qwen</span>
+                        <span class="tag-chip">Phi</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Publisher Link:</strong> <a href="https://www.wiley.com/en-us/fine-tuning-large-and-small-language-models-p-9781394430970" target="_blank" rel="noopener noreferrer">Wiley</a></span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="manning">
+                    <div class="book-card-header">
+                        <h3>Machine Learning for Tabular Data: XGBoost, Deep Learning, and AI</h3>
+                        <span class="book-publisher-badge">Manning · 2025</span>
+                    </div>
+                    <p class="book-authors">Mark Ryan, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/ML_tabular01.jpg" alt="Machine Learning for Tabular Data" loading="lazy">
+                    </div>
+                    <p class="book-summary">Highly relevant for real-world business problems where structured (tabular) data is king. Bridges the gap between traditional tree-based models and modern deep learning for tables.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">XGBoost</span>
+                        <span class="tag-chip">LightGBM</span>
+                        <span class="tag-chip">CatBoost</span>
+                        <span class="tag-chip">TabNet</span>
+                        <span class="tag-chip">TensorFlow</span>
+                        <span class="tag-chip">PyTorch</span>
+                        <span class="tag-chip">Vertex AI</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> Chinese, Russian</span>
+                        <span><strong>Ratings:</strong> 4.5 Amazon · 4.00 Goodreads</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="packt">
+                    <div class="book-card-header">
+                        <h3>The Kaggle Workbook: Self-learning exercises and valuable insights for Kaggle data science competitions</h3>
+                        <span class="book-publisher-badge">Packt · 2023</span>
+                    </div>
+                    <p class="book-authors">Konrad Banachewicz, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/kworkbook01.jpg" alt="The Kaggle Workbook" loading="lazy">
+                        <img src="images/books/kworkbook02.jpg" alt="The Kaggle Workbook - Japanese" loading="lazy">
+                    </div>
+                    <p class="book-summary">A practical companion to The Kaggle Book, offering hands-on exercises to practice the Grandmaster techniques used in competitive data science.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Jupyter</span>
+                        <span class="tag-chip">Kaggle API</span>
+                        <span class="tag-chip">Scikit-learn</span>
+                        <span class="tag-chip">Pandas</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> Japanese</span>
+                        <span><strong>Ratings:</strong> 4.2 Amazon · 4.63 Goodreads</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="packt">
+                    <div class="book-card-header">
+                        <h3>The Kaggle Book, 2nd ed</h3>
+                        <span class="book-publisher-badge">Packt · 2022, 2025</span>
+                    </div>
+                    <p class="book-authors">Luca Massaron, Bojan Tunguz, Konrad Banachewicz</p>
+                    <div class="book-covers">
+                        <img src="images/books/kbook00.jpg" alt="The Kaggle Book 2nd ed" loading="lazy">
+                        <img src="images/books/kbook01.jpg" alt="The Kaggle Book" loading="lazy">
+                        <img src="images/books/kbook02.jpg" alt="The Kaggle Book - Japanese" loading="lazy">
+                        <img src="images/books/kbook03.jpg" alt="The Kaggle Book - Korean" loading="lazy">
+                        <img src="images/books/kbook04.jpg" alt="The Kaggle Book - Russian" loading="lazy">
+                    </div>
+                    <p class="book-summary">Considered the definitive guide to competitive machine learning, condensing the knowledge of Grandmasters into strategies for feature engineering, validation, and ensembling.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">XGBoost</span>
+                        <span class="tag-chip">LightGBM</span>
+                        <span class="tag-chip">CatBoost</span>
+                        <span class="tag-chip">Deep Learning</span>
+                        <span class="tag-chip">Kaggle</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> Japanese, Korean, Russian</span>
+                        <span><strong>Ratings:</strong> 4.4 Amazon · 4.27 Goodreads</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="packt">
+                    <div class="book-card-header">
+                        <h3>Machine Learning Using TensorFlow Cookbook</h3>
+                        <span class="book-publisher-badge">Packt · 2021</span>
+                    </div>
+                    <p class="book-authors">Alexia Audevart, Konrad Banachewicz, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/mltf01.jpg" alt="Machine Learning Using TensorFlow Cookbook" loading="lazy">
+                    </div>
+                    <p class="book-summary">A recipe-based guide to solving specific ML problems using the TensorFlow framework, useful for developers who need practical, reusable solutions.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">TensorFlow 2.x</span>
+                        <span class="tag-chip">Keras</span>
+                        <span class="tag-chip">CNNs</span>
+                        <span class="tag-chip">RNNs</span>
+                        <span class="tag-chip">Reinforcement Learning</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Data Science Programming All-In-One For Dummies</h3>
+                        <span class="book-publisher-badge">Wiley · 2020</span>
+                    </div>
+                    <p class="book-authors">John Paul Mueller, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/allone01.jpg" alt="Data Science Programming All-In-One For Dummies" loading="lazy">
+                    </div>
+                    <p class="book-summary">A comprehensive entry-level compendium that combines multiple books into one, covering the entire data science pipeline from math to coding.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">R</span>
+                        <span class="tag-chip">SQL</span>
+                        <span class="tag-chip">Matplotlib</span>
+                        <span class="tag-chip">Scikit-learn</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Marketing Artificial Intelligence (AI) For Dummies</h3>
+                        <span class="book-publisher-badge">Wiley / Dataiku · 2019</span>
+                    </div>
+                    <p class="book-authors">Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/mkt.jpg" alt="Marketing AI For Dummies" loading="lazy">
+                    </div>
+                    <p class="book-summary">Bridging the gap between technical AI and marketing strategy, written for stakeholders applying ML to customer segmentation, personalization, and churn.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">AI Strategy</span>
+                        <span class="tag-chip">Predictive Analytics</span>
+                        <span class="tag-chip">Customer Clustering</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Deep Learning For Dummies</h3>
+                        <span class="book-publisher-badge">Wiley · 2019</span>
+                    </div>
+                    <p class="book-authors">John Paul Mueller, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/deep01.jpg" alt="Deep Learning For Dummies" loading="lazy">
+                        <img src="images/books/deep02.jpg" alt="Deep Learning For Dummies - German" loading="lazy">
+                    </div>
+                    <p class="book-summary">Demystifies deep neural networks for beginners, making complex topics like backpropagation and convolutions accessible without heavy math.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Keras</span>
+                        <span class="tag-chip">TensorFlow</span>
+                        <span class="tag-chip">PyTorch</span>
+                        <span class="tag-chip">Neural Networks</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> German</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Artificial Intelligence For Dummies, 3rd ed</h3>
+                        <span class="book-publisher-badge">Wiley · 2018, 2021, 2024</span>
+                    </div>
+                    <p class="book-authors">John Paul Mueller, Luca Massaron, Stephanie Diamond</p>
+                    <div class="book-covers">
+                        <img src="images/books/ai03.jpg" alt="Artificial Intelligence For Dummies 3rd ed" loading="lazy">
+                        <img src="images/books/ai04.jpg" alt="Artificial Intelligence For Dummies - German" loading="lazy">
+                        <img src="images/books/ai05.jpg" alt="Artificial Intelligence For Dummies - Italian" loading="lazy">
+                        <img src="images/books/ai06.jpg" alt="Artificial Intelligence For Dummies - Russian" loading="lazy">
+                    </div>
+                    <p class="book-summary">A foundational overview of what AI actually is versus the hype, covering its history, uses, and ethical implications. The 2024 edition includes Generative AI updates.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">AI Concepts</span>
+                        <span class="tag-chip">Search Algorithms</span>
+                        <span class="tag-chip">Generative AI</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> German, Italian, Russian</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="packt">
+                    <div class="book-card-header">
+                        <h3>TensorFlow Deep Learning Projects</h3>
+                        <span class="book-publisher-badge">Packt · 2018</span>
+                    </div>
+                    <p class="book-authors">Alexia Audevart, Pierre Geurts, Luca Massaron, et al.</p>
+                    <div class="book-covers">
+                        <img src="images/books/tf_prj00.jpg" alt="TensorFlow Deep Learning Projects" loading="lazy">
+                        <img src="images/books/tf_prj01.jpg" alt="TensorFlow Deep Learning Projects" loading="lazy">
+                        <img src="images/books/tf_prj02.jpg" alt="TensorFlow Deep Learning Projects - Korean" loading="lazy">
+                    </div>
+                    <p class="book-summary">Project-based learning for practitioners who prefer learning by doing, building roughly 10 end-to-end apps to demonstrate TensorFlow capabilities.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">TensorFlow</span>
+                        <span class="tag-chip">Keras</span>
+                        <span class="tag-chip">CNNs</span>
+                        <span class="tag-chip">GANs</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> Korean</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Python Programming, B&amp;N Edition</h3>
+                        <span class="book-publisher-badge">Wiley · 2017</span>
+                    </div>
+                    <p class="book-authors">John Paul Mueller, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/pythprog01.jpg" alt="Python Programming" loading="lazy">
+                    </div>
+                    <p class="book-summary">A guide to procedural, object-oriented, imperative, and functional programming styles in Python for acquiring, organizing, processing, and analyzing large volumes of information.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Data Structures</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Algorithms For Dummies, 2nd ed</h3>
+                        <span class="book-publisher-badge">Wiley · 2017, 2022</span>
+                    </div>
+                    <p class="book-authors">John Paul Mueller, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/algo02.jpg" alt="Algorithms For Dummies 2nd ed" loading="lazy">
+                    </div>
+                    <p class="book-summary">Essential for understanding the logic behind the code. Covers sorting, searching, and graph algorithms frequently tested in technical interviews.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Algorithms</span>
+                        <span class="tag-chip">Big O Notation</span>
+                        <span class="tag-chip">Data Structures</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> German, French</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Machine Learning For Dummies, 3rd ed</h3>
+                        <span class="book-publisher-badge">Wiley · 2016, 2021, 2025</span>
+                    </div>
+                    <p class="book-authors">John Paul Mueller, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/mld01.jpg" alt="Machine Learning For Dummies 1st ed" loading="lazy">
+                        <img src="images/books/mld02.jpg" alt="Machine Learning For Dummies 2nd ed" loading="lazy">
+                        <img src="images/books/mld03.jpg" alt="Machine Learning For Dummies 3rd ed" loading="lazy">
+                        <img src="images/books/mld05.jpg" alt="Machine Learning For Dummies Italian" loading="lazy">
+                        <img src="images/books/mld06.jpg" alt="Machine Learning For Dummies Dutch" loading="lazy">
+                    </div>
+                    <p class="book-summary">One of the most popular introductory books for machine learning, focusing on making the math approachable and the coding practical.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">R</span>
+                        <span class="tag-chip">Scikit-learn</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> German, French, Italian, Dutch, Portuguese</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="packt">
+                    <div class="book-card-header">
+                        <h3>Large Scale Machine Learning with Python</h3>
+                        <span class="book-publisher-badge">Packt · 2016</span>
+                    </div>
+                    <p class="book-authors">Bastiaan Sjardin, Luca Massaron, Alberto Boschetti</p>
+                    <div class="book-covers">
+                        <img src="images/books/scale01.jpg" alt="Large Scale Machine Learning with Python" loading="lazy">
+                    </div>
+                    <p class="book-summary">Focuses on the crucial problem of Big Data—how to scale machine learning models when datasets do not fit in memory.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Scikit-learn</span>
+                        <span class="tag-chip">Spark</span>
+                        <span class="tag-chip">Hadoop</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> Korean</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="packt">
+                    <div class="book-card-header">
+                        <h3>Regression Analysis with Python</h3>
+                        <span class="book-publisher-badge">Packt · 2016</span>
+                    </div>
+                    <p class="book-authors">Luca Massaron, Alberto Boschetti</p>
+                    <div class="book-covers">
+                        <img src="images/books/reg01.jpg" alt="Regression Analysis with Python" loading="lazy">
+                    </div>
+                    <p class="book-summary">A deep dive into the most fundamental statistical modeling technique, built for practitioners specializing in forecasting and numerical analysis.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Statsmodels</span>
+                        <span class="tag-chip">Scikit-learn</span>
+                        <span class="tag-chip">Pandas</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="wiley">
+                    <div class="book-card-header">
+                        <h3>Python for Data Science For Dummies, 3rd ed</h3>
+                        <span class="book-publisher-badge">Wiley · 2015, 2019, 2023</span>
+                    </div>
+                    <p class="book-authors">John Paul Mueller, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/pfds01.jpg" alt="Python for Data Science For Dummies 1st ed" loading="lazy">
+                        <img src="images/books/pfds02.jpg" alt="Python for Data Science For Dummies 2nd ed" loading="lazy">
+                        <img src="images/books/pfds03.jpg" alt="Python for Data Science For Dummies 3rd ed" loading="lazy">
+                        <img src="images/books/pfds04.jpg" alt="Python for Data Science For Dummies - German" loading="lazy">
+                    </div>
+                    <p class="book-summary">The standard starting point for non-programmers entering data science. The 2023 edition is fully updated for modern Python data libraries.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Google Colab</span>
+                        <span class="tag-chip">Anaconda</span>
+                        <span class="tag-chip">Matplotlib</span>
+                        <span class="tag-chip">Pandas</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> German</span>
+                    </div>
+                </article>
+
+                <article class="book-card" data-filter-item data-tags="packt">
+                    <div class="book-card-header">
+                        <h3>Python Data Science Essentials, 3rd ed</h3>
+                        <span class="book-publisher-badge">Packt · 2015, 2016, 2018</span>
+                    </div>
+                    <p class="book-authors">Alberto Boschetti, Luca Massaron</p>
+                    <div class="book-covers">
+                        <img src="images/books/pyds00.png" alt="Python Data Science Essentials 1st ed" loading="lazy">
+                        <img src="images/books/pyds01.jpg" alt="Python Data Science Essentials 1st ed" loading="lazy">
+                        <img src="images/books/pyds02.jpg" alt="Python Data Science Essentials 2nd ed" loading="lazy">
+                        <img src="images/books/pyds03.jpg" alt="Python Data Science Essentials 3rd ed" loading="lazy">
+                        <img src="images/books/pyds05.jpg" alt="Python Data Science Essentials Chinese" loading="lazy">
+                    </div>
+                    <p class="book-summary">A concise reference for intermediate practitioners looking to build a robust end-to-end Python data science workflow quickly.</p>
+                    <div class="tag-list">
+                        <span class="tag-chip">Python</span>
+                        <span class="tag-chip">Jupyter</span>
+                        <span class="tag-chip">Scikit-learn</span>
+                        <span class="tag-chip">NLTK</span>
+                        <span class="tag-chip">OpenCV</span>
+                    </div>
+                    <div class="book-meta-row">
+                        <span><strong>Translations:</strong> Chinese</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty-state" data-filter-empty hidden>
+                No books match your current filter. Try clearing the search or selecting "All".
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p class="footer-copy">&copy; 2026 Luca Massaron · Data Scientist, Author &amp; Kaggle Grandmaster</p>
+            <div class="footer-socials" aria-label="Social links">
+                <a href="https://github.com/lmassaron" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/lmassaron/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="https://www.kaggle.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>
+                </a>
+                <a href="https://medium.com/@lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                </a>
+                <a href="https://x.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://scholar.google.com/citations?hl=it&user=0fD-fCIAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js" defer></script>
 </body>
 </html>

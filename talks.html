@@ -2,153 +2,271 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Talks - Luca Massaron</title>
+    <title>Talks — Luca Massaron</title>
+    <meta name="description" content="Conference talks, workshops, and podcast interviews by Luca Massaron on AI, machine learning, tabular deep learning, and competitive data science.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:title" content="Talks — Luca Massaron">
+    <meta property="og:description" content="Conference talks, workshops, and interviews in English and Italian.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <img src="images/assets/photo.png" alt="Luca Massaron" class="profile-pic">
-            <h1><a href="index.html">Luca Massaron</a></h1>
-            <p class="subtitle">A Kaggle Grandmaster and author of popular books, I build AI to solve complex data challenges in banking, finance, insurance, and beyond, and teach others how to do it.</p>
-            <nav>
-                <ul>
-                    <li><a href="index.html">About</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li class="active"><a href="talks.html">Talks</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="books.html">Books</a></li>
-                    <li><a href="kaggle.html">Kaggle</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </aside>
-        <main class="content">
-            <h2>Talks</h2>
-            <ul class="blog-list">
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=SyPnVRZrWAY" target="_blank">
-                        <img src="https://img.youtube.com/vi/SyPnVRZrWAY/0.jpg" alt="Demystifying AI & Data Science (w/ Luca Massaron)" class="blog-thumbnail">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="index.html" class="site-logo">
+                <span class="logo-mark" aria-hidden="true">LM</span>
+                <span>Luca Massaron</span>
+            </a>
+
+            <div class="header-right">
+                <nav class="site-nav" aria-label="Primary">
+                    <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        <span>Menu</span>
+                    </button>
+                    <ul id="site-menu" class="site-menu" popover="auto">
+                        <li><a href="index.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="talks.html" aria-current="page">Talks</a></li>
+                        <li><a href="kaggle.html">Kaggle</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle color theme">
+                    <span class="icon-moon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span class="sr-only">Switch to dark theme</span>
+                    </span>
+                    <span class="icon-sun">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <span class="sr-only">Switch to light theme</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="wrap" data-filter-root>
+            <div class="page-header">
+                <h1>Talks</h1>
+                <p>Selected conference keynotes, hands-on workshops, panels, and podcast interviews in English and Italian.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-pills" role="group" aria-label="Filter talks by language">
+                    <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (12)</button>
+                    <button type="button" class="filter-pill" data-filter="english" aria-pressed="false">English</button>
+                    <button type="button" class="filter-pill" data-filter="italian" aria-pressed="false">Italian</button>
+                </div>
+                <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="search" class="search-input" placeholder="Search talks..." aria-label="Search talks" data-filter-search>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <article class="card" data-filter-item data-tags="english">
+                    <a href="https://www.youtube.com/watch?v=SyPnVRZrWAY" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/SyPnVRZrWAY/0.jpg" alt="Demystifying AI &amp; Data Science (w/ Luca Massaron)" fetchpriority="high">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=SyPnVRZrWAY" target="_blank">Demystifying AI & Data Science (w/ Luca Massaron)</a>
-                        <p class="blog-description">In this chat with Abhishek Thakur, Luca Massaron discusses the evolving landscape of AI and machine learning. He shares practical insights from his data science journey, emphasizing feature engineering and cross-validation, while also reflecting on his career writing technical books for the data community.</p>
-                        <p class="blog-date">Year 2025 | Language: English</p>
+                    <div class="card-body">
+                        <div class="card-meta">2025 · English</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=SyPnVRZrWAY" target="_blank" rel="noopener noreferrer">Demystifying AI &amp; Data Science (w/ Luca Massaron)</a></h2>
+                        <p class="card-desc">In this chat with Abhishek Thakur, Luca Massaron discusses the evolving landscape of AI and machine learning, emphasizing feature engineering, cross-validation, and writing technical books.</p>
+                        <div class="tag-list"><span class="tag-chip">Interview</span><span class="tag-chip">Data Science</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=J-q4r74CmXU" target="_blank">
-                        <img src="https://img.youtube.com/vi/J-q4r74CmXU/0.jpg" alt="Data Analysis and Machine Learning in Competitive Data Science" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="english">
+                    <a href="https://www.youtube.com/watch?v=J-q4r74CmXU" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/J-q4r74CmXU/0.jpg" alt="Data Analysis and Machine Learning in Competitive Data Science" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=J-q4r74CmXU" target="_blank">Data Analysis and Machine Learning in Competitive Data Science</a>
-                        <p class="blog-description">In this Google Developer Student Club event with TU Munich, ETH Zurich and University of Bologna, Kaggle Grandmaster Luca Massaron explores the evolution of competitive data science. He provides an overview of Kaggle's features, while offering practical advice on how participating can accelerate learning and career growth for aspiring data scientists.</p>
-                        <p class="blog-date">Year 2022 | Language: English</p>
+                    <div class="card-body">
+                        <div class="card-meta">2022 · English</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=J-q4r74CmXU" target="_blank" rel="noopener noreferrer">Data Analysis and Machine Learning in Competitive Data Science</a></h2>
+                        <p class="card-desc">Google Developer Student Club event with TU Munich, ETH Zurich, and University of Bologna exploring how competitive data science on Kaggle accelerates learning and career growth.</p>
+                        <div class="tag-list"><span class="tag-chip">Kaggle</span><span class="tag-chip">GDSC</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=OYyf82uuH0k" target="_blank">
-                        <img src="https://img.youtube.com/vi/OYyf82uuH0k/0.jpg" alt="AI For Good | Building ML Systems For Fairness At Scale | Luca Massaron & Nikhil Bhaskaran" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="english">
+                    <a href="https://www.youtube.com/watch?v=OYyf82uuH0k" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/OYyf82uuH0k/0.jpg" alt="AI For Good | Building ML Systems For Fairness At Scale" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=OYyf82uuH0k" target="_blank">AI For Good | Building ML Systems For Fairness At Scale | Luca Massaron & Nikhil Bhaskaran</a>
-                        <p class="blog-description">Raghavan Srinivasan, Consulting Editor at BOOM, speaks to our panel of experts (Luca Massaron & Nikhil Bhaskaran) in this session on Building ML Systems For Fairness At Scale</p>
-                        <p class="blog-date">Year 2022 | Language: English</p>
+                    <div class="card-body">
+                        <div class="card-meta">2022 · English</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=OYyf82uuH0k" target="_blank" rel="noopener noreferrer">AI For Good | Building ML Systems For Fairness At Scale</a></h2>
+                        <p class="card-desc">Panel discussion moderated by Raghavan Srinivasan (BOOM) with Luca Massaron and Nikhil Bhaskaran on designing fair, accountable machine learning systems at scale.</p>
+                        <div class="tag-list"><span class="tag-chip">Responsible AI</span><span class="tag-chip">Panel</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=AFtjWuwqpSQ" target="_blank">
-                        <img src="https://img.youtube.com/vi/AFtjWuwqpSQ/0.jpg" alt="Kaggle's 30 Days of ML: Scikit-optimize for LightGBM" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="english">
+                    <a href="https://www.youtube.com/watch?v=AFtjWuwqpSQ" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/AFtjWuwqpSQ/0.jpg" alt="Kaggle's 30 Days of ML: Scikit-optimize for LightGBM" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=AFtjWuwqpSQ" target="_blank">Kaggle's 30 Days of ML: Scikit-optimize for LightGBM</a>
-                        <p class="blog-description">In this tutorial, Luca Massaron guides beginners through hyperparameter optimization using Bayesian Optimization with the Scikit-optimize package. The session contrasts various tuning strategies, dives into the mechanics of the LightGBM algorithm, and offers a step-by-step coding recipe applied to real-world competition data.</p>
-                        <p class="blog-date">Year 2021 | Language: English</p>
+                    <div class="card-body">
+                        <div class="card-meta">2021 · English</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=AFtjWuwqpSQ" target="_blank" rel="noopener noreferrer">Kaggle's 30 Days of ML: Scikit-optimize for LightGBM</a></h2>
+                        <p class="card-desc">Step-by-step tutorial on hyperparameter tuning using Bayesian Optimization with Scikit-optimize and LightGBM applied to competition datasets.</p>
+                        <div class="tag-list"><span class="tag-chip">LightGBM</span><span class="tag-chip">Bayesian Optimization</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=kuP4NUOJIJo" target="_blank">
-                        <img src="https://img.youtube.com/vi/kuP4NUOJIJo/0.jpg" alt="Smarter - Il Podcast Italiano sull'Intelligenza Artificiale - Luca Massaron" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="italian">
+                    <a href="https://www.youtube.com/watch?v=kuP4NUOJIJo" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/kuP4NUOJIJo/0.jpg" alt="Smarter - Il Podcast Italiano sull'Intelligenza Artificiale" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=kuP4NUOJIJo" target="_blank">Smarter - Il Podcast Italiano sull'Intelligenza Artificiale - Luca Massaron</a>
-                        <p class="blog-description">In this podcast episode, Luca Massaron is interviewed about his extensive experience as a data scientist in the banking and insurance sectors. He discusses his journey into the world of data science and artificial intelligence. The conversation also touches on his numerous books on the subject and his achievements in the Kaggle data science competition community.</p>
-                        <p class="blog-date">Year: 2021 | Language: Italian</p>
+                    <div class="card-body">
+                        <div class="card-meta">2021 · Italian</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=kuP4NUOJIJo" target="_blank" rel="noopener noreferrer">Smarter — Il Podcast Italiano sull'Intelligenza Artificiale</a></h2>
+                        <p class="card-desc">Podcast interview covering Luca's career in banking and insurance data science, his journey into AI, authoring books, and achievements in the Kaggle community.</p>
+                        <div class="tag-list"><span class="tag-chip">Podcast</span><span class="tag-chip">Italian</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=-YbjplaYKJ4" target="_blank">
-                        <img src="https://img.youtube.com/vi/-YbjplaYKJ4/0.jpg" alt="Talks S2E5 (Luca Massaron): Hacking Bayesian Optimization" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="english">
+                    <a href="https://www.youtube.com/watch?v=-YbjplaYKJ4" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/-YbjplaYKJ4/0.jpg" alt="Hacking Bayesian Optimization" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=-YbjplaYKJ4" target="_blank">Talks S2E5 (Luca Massaron): Hacking Bayesian Optimization</a>
-                        <p class="blog-description">In this talk, Luca Massaron works with Scikit-optimize (skopt), programming custom procedures in order to suit complex hyper-parameter setting problems, controlling for time and cost of computation, and extending to neural architecture search.</p>
-                        <p class="blog-date">Year: 2021 | Language: English</p>
+                    <div class="card-body">
+                        <div class="card-meta">2021 · English</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=-YbjplaYKJ4" target="_blank" rel="noopener noreferrer">Talks S2E5: Hacking Bayesian Optimization</a></h2>
+                        <p class="card-desc">Customizing Scikit-optimize (skopt) procedures for complex hyperparameter optimization, controlling compute budgets, and extending into neural architecture search.</p>
+                        <div class="tag-list"><span class="tag-chip">Bayesian Optimization</span><span class="tag-chip">NAS</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=1RYSjS_WG3g" target="_blank">
-                        <img src="https://img.youtube.com/vi/1RYSjS_WG3g/0.jpg" alt="Bayesian Optimization for Neural Architecture Search - #DevFest2020 Italia" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="italian">
+                    <a href="https://www.youtube.com/watch?v=1RYSjS_WG3g" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/1RYSjS_WG3g/0.jpg" alt="Bayesian Optimization for Neural Architecture Search - DevFest2020 Italia" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=1RYSjS_WG3g" target="_blank">Bayesian Optimization for Neural Architecture Search - #DevFest2020 Italia</a>
-                        <p class="blog-description">In this session, Luca Massaron, Google Developer Expert in Machine Learning, explains how to leverage Bayesian optimization to draft the best DNN architecture for your TensorFlow projects.</p>
-                        <p class="blog-date">Year: 2020 | Language: Italian</p>
+                    <div class="card-body">
+                        <div class="card-meta">2020 · Italian</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=1RYSjS_WG3g" target="_blank" rel="noopener noreferrer">Bayesian Optimization for Neural Architecture Search — #DevFest2020 Italia</a></h2>
+                        <p class="card-desc">Explains how to leverage Bayesian optimization to design and tune deep neural network architectures for TensorFlow projects.</p>
+                        <div class="tag-list"><span class="tag-chip">TensorFlow</span><span class="tag-chip">DevFest</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=E8C_obO1HfY" target="_blank">
-                        <img src="https://img.youtube.com/vi/E8C_obO1HfY/0.jpg" alt="Deep Learning For Tabular Data - Luca Massaron" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="english">
+                    <a href="https://www.youtube.com/watch?v=E8C_obO1HfY" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/E8C_obO1HfY/0.jpg" alt="Deep Learning For Tabular Data - Deep Learning DevCon 2020" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=E8C_obO1HfY" target="_blank">Deep Learning For Tabular Data - Luca Massaron</a>
-                        <p class="blog-description">This talk by Luca Massaron from Deep Learning DevCon 2020 explains how deep learning can be effectively used for predictions on tabular data. He discusses using TensorFlow and Keras, drawing on examples from Kaggle competitions, to achieve state-of-the-art results. The presentation also touches on data preparation and the differences in model complexity compared to classical machine learning.</p>
-                        <p class="blog-date">Year: 2020 | Language: English</p>
+                    <div class="card-body">
+                        <div class="card-meta">2020 · English</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=E8C_obO1HfY" target="_blank" rel="noopener noreferrer">Deep Learning For Tabular Data — Deep Learning DevCon 2020</a></h2>
+                        <p class="card-desc">How to effectively apply TensorFlow and Keras deep learning models to tabular data, drawing on Kaggle competition strategies and comparing against classical ML.</p>
+                        <div class="tag-list"><span class="tag-chip">Tabular DL</span><span class="tag-chip">TensorFlow</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=nQgUt_uADSE" target="_blank">
-                        <img src="https://img.youtube.com/vi/nQgUt_uADSE/0.jpg" alt="Deep Learning for tabular data - #DevFestVeneto19" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="english">
+                    <a href="https://www.youtube.com/watch?v=nQgUt_uADSE" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/nQgUt_uADSE/0.jpg" alt="Deep Learning for tabular data - DevFestVeneto19" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=nQgUt_uADSE" target="_blank">Deep Learning for tabular data - #DevFestVeneto19</a>
-                        <p class="blog-description">This video explains how Deep Learning can be used for making predictions with tabular data, the type of data typically found in databases and tables. The presentation explores the methodology behind this approach. It also evaluates its performance against more conventional machine learning algorithms such as gradient boosting.</p>
-                        <p class="blog-date">Year 2019 | Language: English</p>
+                    <div class="card-body">
+                        <div class="card-meta">2019 · English</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=nQgUt_uADSE" target="_blank" rel="noopener noreferrer">Deep Learning for Tabular Data — #DevFestVeneto19</a></h2>
+                        <p class="card-desc">Explores deep learning methodologies for structured tabular data and benchmarks performance against gradient boosting decision trees.</p>
+                        <div class="tag-list"><span class="tag-chip">Tabular DL</span><span class="tag-chip">DevFest</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=WlBRu6BE0AQ" target="_blank">
-                        <img src="https://img.youtube.com/vi/WlBRu6BE0AQ/0.jpg" alt="Luca Massaron @ Kaggle Days Meetup Milan #2" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="italian">
+                    <a href="https://www.youtube.com/watch?v=WlBRu6BE0AQ" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/WlBRu6BE0AQ/0.jpg" alt="Luca Massaron @ Kaggle Days Meetup Milan #2" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=WlBRu6BE0AQ" target="_blank">Luca Massaron @ Kaggle Days Meetup Milan #2</a>
-                        <p class="blog-description">This video features a talk by Luca Massaron at the second Kaggle Days Meetup in Milan. Luca discusses the Kaggle PetFinder competition. He uses the example of detecting puppies in photos to explain deep learning concepts.</p>
-                        <p class="blog-date">Year: 2019 | Language: Italian</p>
+                    <div class="card-body">
+                        <div class="card-meta">2019 · Italian</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=WlBRu6BE0AQ" target="_blank" rel="noopener noreferrer">Luca Massaron @ Kaggle Days Meetup Milan #2</a></h2>
+                        <p class="card-desc">Walkthrough of the multimodal Kaggle PetFinder adoption prediction competition (7th place solution), illustrating computer vision and tabular blending.</p>
+                        <div class="tag-list"><span class="tag-chip">Kaggle</span><span class="tag-chip">Multimodal</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=YQL45hDuP-o" target="_blank">
-                        <img src="https://img.youtube.com/vi/YQL45hDuP-o/0.jpg" alt="GBDT Specification + Optimization" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="english">
+                    <a href="https://www.youtube.com/watch?v=YQL45hDuP-o" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/YQL45hDuP-o/0.jpg" alt="GBDT Specification + Optimization" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=YQL45hDuP-o" target="_blank">GBDT Specification + Optimization</a>
-                        <p class="blog-description">This video from Kaggle Days Paris features a workshop by Luca Massaron and Pietro Marinelli. The presentation is a tutorial on leveraging Bayesian Optimization to tune the hyperparameters of Gradient Boosting Decision Trees (GBDT). They cover methodologies for LightGBM, XGBoost, and CatBoost.</p>
-                        <p class="blog-date">Year 2019 | Language: English</p>
+                    <div class="card-body">
+                        <div class="card-meta">2019 · English</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=YQL45hDuP-o" target="_blank" rel="noopener noreferrer">GBDT Specification + Optimization — Kaggle Days Paris</a></h2>
+                        <p class="card-desc">Workshop with Pietro Marinelli on leveraging Bayesian Optimization to tune Gradient Boosting Decision Trees across LightGBM, XGBoost, and CatBoost.</p>
+                        <div class="tag-list"><span class="tag-chip">GBDT</span><span class="tag-chip">Workshop</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <a href="https://www.youtube.com/watch?v=yoEldJZAEf4" target="_blank">
-                        <img src="https://img.youtube.com/vi/yoEldJZAEf4/0.jpg" alt="Luca Massaron for Carlo Erminero & Co @ Assirm" class="blog-thumbnail">
+                </article>
+
+                <article class="card" data-filter-item data-tags="italian">
+                    <a href="https://www.youtube.com/watch?v=yoEldJZAEf4" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="https://img.youtube.com/vi/yoEldJZAEf4/0.jpg" alt="Insight, Web &amp; Big Data @ Assirm" loading="lazy">
+                        <span class="play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Watch</span>
                     </a>
-                    <div class="blog-info">
-                        <a href="https://www.youtube.com/watch?v=yoEldJZAEf4" target="_blank">Luca Massaron for Carlo Erminero & Co @ Assirm</a>
-                        <p class="blog-description">This video features Luca Massaron discussing "Insight, Web & Big Data.". The talk focuses on the researcher and their expertise. It explores how this human knowledge can serve as a source of learning. The ultimate application is for intelligent artificial agents.</p>
-                        <p class="blog-date">Year: 2013 | Language: Italian</p>
+                    <div class="card-body">
+                        <div class="card-meta">2013 · Italian</div>
+                        <h2 class="card-title"><a href="https://www.youtube.com/watch?v=yoEldJZAEf4" target="_blank" rel="noopener noreferrer">Insight, Web &amp; Big Data — Assirm</a></h2>
+                        <p class="card-desc">Early talk exploring how human domain expertise and market research insights serve as foundational signal for intelligent learning agents.</p>
+                        <div class="tag-list"><span class="tag-chip">Big Data</span><span class="tag-chip">Italian</span></div>
                     </div>
-                </li>
-            </ul>
-        </main>
-    </div>
+                </article>
+            </div>
+
+            <div class="empty-state" data-filter-empty hidden>
+                No talks match your current filter. Try clearing the search or selecting "All".
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p class="footer-copy">&copy; 2026 Luca Massaron · Data Scientist, Author &amp; Kaggle Grandmaster</p>
+            <div class="footer-socials" aria-label="Social links">
+                <a href="https://github.com/lmassaron" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/lmassaron/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="https://www.kaggle.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>
+                </a>
+                <a href="https://medium.com/@lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                </a>
+                <a href="https://x.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://scholar.google.com/citations?hl=it&user=0fD-fCIAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js" defer></script>
 </body>
 </html>

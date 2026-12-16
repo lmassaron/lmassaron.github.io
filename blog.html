@@ -2,282 +2,490 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog - Luca Massaron</title>
+    <title>Blog — Luca Massaron</title>
+    <meta name="description" content="Technical articles by Luca Massaron on LLM fine-tuning, Gemma, JAX, Google Cloud TPUs, AI agents, and Kaggle competitions.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:title" content="Blog — Luca Massaron">
+    <meta property="og:description" content="Hands-on articles on LLMs, Gemma, JAX, TPUs, AI agents, and competitive data science.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <aside class="sidebar">
-            <img src="images/assets/photo.png" alt="Luca Massaron" class="profile-pic">
-            <h1><a href="index.html">Luca Massaron</a></h1>
-            <p class="subtitle">A Kaggle Grandmaster and author of popular books, I build AI to solve complex data challenges in banking, finance, insurance, and beyond, and teach others how to do it.</p>
-            <nav>
-                <ul>
-                    <li><a href="index.html">About</a></li>
-                    <li class="active"><a href="blog.html">Blog</a></li>
-                    <li><a href="talks.html">Talks</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="books.html">Books</a></li>
-                    <li><a href="kaggle.html">Kaggle</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </aside>
-        <main class="content">
-            <h2>Blog</h2>
-            <p>Here are some of my recent articles on Medium. You can find more on my <a href="https://medium.com/@lucamassaron" target="_blank">Medium profile</a>.</p>
-            <ul class="blog-list">
-                <li class="blog-entry">
-                    <img src="images/blog/31.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/from-128ms-to-3-27ms-running-native-pytorch-on-google-cloud-tpus-with-torchtpu-2243d0eb5742" target="_blank">From 128ms to 3.27ms: Running Native PyTorch on Google Cloud TPUs with TorchTPU</a>
-                        <p class="blog-description">Demonstrates running native PyTorch models on Google Cloud TPUs with TorchTPU, eliminating PyTorch/XLA friction and cutting inference latency from 128ms to 3.27ms.</p>
-                        <p class="blog-date">Nov 19, 2026</p>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="index.html" class="site-logo">
+                <span class="logo-mark" aria-hidden="true">LM</span>
+                <span>Luca Massaron</span>
+            </a>
+
+            <div class="header-right">
+                <nav class="site-nav" aria-label="Primary">
+                    <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        <span>Menu</span>
+                    </button>
+                    <ul id="site-menu" class="site-menu" popover="auto">
+                        <li><a href="index.html">About</a></li>
+                        <li><a href="blog.html" aria-current="page">Blog</a></li>
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="talks.html">Talks</a></li>
+                        <li><a href="kaggle.html">Kaggle</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle color theme">
+                    <span class="icon-moon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span class="sr-only">Switch to dark theme</span>
+                    </span>
+                    <span class="icon-sun">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <span class="sr-only">Switch to light theme</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="wrap" data-filter-root>
+            <div class="page-header">
+                <h1>Blog</h1>
+                <p>Technical deep-dives and tutorials published on <a href="https://medium.com/@lucamassaron" target="_blank" rel="noopener noreferrer">Medium</a> covering LLM fine-tuning, Gemma, JAX/TPUs, AI agents, and Kaggle competitions.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-pills" role="group" aria-label="Filter articles by topic">
+                    <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-pill" data-filter="fine-tuning" aria-pressed="false">Fine-Tuning</button>
+                    <button type="button" class="filter-pill" data-filter="gemma" aria-pressed="false">Gemma</button>
+                    <button type="button" class="filter-pill" data-filter="jax-tpu" aria-pressed="false">JAX &amp; TPUs</button>
+                    <button type="button" class="filter-pill" data-filter="agents" aria-pressed="false">Agents &amp; Gemini</button>
+                    <button type="button" class="filter-pill" data-filter="kaggle" aria-pressed="false">Kaggle</button>
+                </div>
+                <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="search" class="search-input" placeholder="Search articles..." aria-label="Search articles" data-filter-search>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <article class="card" data-filter-item data-tags="jax-tpu">
+                    <a href="https://medium.com/@lucamassaron/from-128ms-to-3-27ms-running-native-pytorch-on-google-cloud-tpus-with-torchtpu-2243d0eb5742" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/31.png" alt="From 128ms to 3.27ms: Running Native PyTorch on Google Cloud TPUs with TorchTPU" fetchpriority="high">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Nov 19, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/from-128ms-to-3-27ms-running-native-pytorch-on-google-cloud-tpus-with-torchtpu-2243d0eb5742" target="_blank" rel="noopener noreferrer">From 128ms to 3.27ms: Running Native PyTorch on Google Cloud TPUs with TorchTPU</a></h2>
+                        <p class="card-desc">Demonstrates running native PyTorch models on Google Cloud TPUs with TorchTPU, eliminating PyTorch/XLA friction and cutting inference latency from 128ms to 3.27ms.</p>
+                        <div class="tag-list"><span class="tag-chip">PyTorch</span><span class="tag-chip">Cloud TPU</span><span class="tag-chip">TorchTPU</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/30.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/building-a-local-autonomous-coding-agent-for-the-gemma-4-developer-agent-competition-8bdd188e80ce" target="_blank">Building a Local Autonomous Coding Agent for the Gemma 4 Developer Agent Competition</a>
-                        <p class="blog-description">Walks through the SWE-bench-style harness, starter-kit pitfalls, and how to build a local autonomous coding agent baseline for Kaggle's Gemma 4 Developer Agent Competition.</p>
-                        <p class="blog-date">Oct 19, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="gemma,agents,kaggle">
+                    <a href="https://medium.com/@lucamassaron/building-a-local-autonomous-coding-agent-for-the-gemma-4-developer-agent-competition-8bdd188e80ce" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/30.png" alt="Building a Local Autonomous Coding Agent for the Gemma 4 Developer Agent Competition" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Oct 19, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/building-a-local-autonomous-coding-agent-for-the-gemma-4-developer-agent-competition-8bdd188e80ce" target="_blank" rel="noopener noreferrer">Building a Local Autonomous Coding Agent for the Gemma 4 Developer Agent Competition</a></h2>
+                        <p class="card-desc">Walks through the SWE-bench-style harness, starter-kit pitfalls, and how to build a local autonomous coding agent baseline for Kaggle's Gemma 4 Developer Agent Competition.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemma 4</span><span class="tag-chip">Agents</span><span class="tag-chip">Kaggle</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/29.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/from-tpu-silicon-to-the-browser-shipping-a-jax-model-to-the-edge-with-jax2tf-and-tflite-21e20fe245e5" target="_blank">From TPU Silicon to the Browser: Shipping a JAX Model to the Edge with jax2tf and TFLite</a>
-                        <p class="blog-description">End-to-end tutorial on training a JAX model on Cloud TPUs, converting it with jax2tf, quantizing with TensorFlow Lite, and running it client-side in the browser.</p>
-                        <p class="blog-date">Oct 18, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="jax-tpu">
+                    <a href="https://medium.com/@lucamassaron/from-tpu-silicon-to-the-browser-shipping-a-jax-model-to-the-edge-with-jax2tf-and-tflite-21e20fe245e5" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/29.png" alt="From TPU Silicon to the Browser: Shipping a JAX Model to the Edge with jax2tf and TFLite" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Oct 18, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/from-tpu-silicon-to-the-browser-shipping-a-jax-model-to-the-edge-with-jax2tf-and-tflite-21e20fe245e5" target="_blank" rel="noopener noreferrer">From TPU Silicon to the Browser: Shipping a JAX Model to the Edge with jax2tf and TFLite</a></h2>
+                        <p class="card-desc">End-to-end tutorial on training a JAX model on Cloud TPUs, converting it with jax2tf, quantizing with TensorFlow Lite, and running it client-side in the browser.</p>
+                        <div class="tag-list"><span class="tag-chip">JAX</span><span class="tag-chip">Cloud TPU</span><span class="tag-chip">TFLite</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/28.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/gemma-4-12b-under-the-microscope-bf16-vs-171a6116094a" target="_blank">Gemma 4 12B Under the Microscope: BF16 vs. BitsAndBytes NF4 Quantization for Coding and Data Science</a>
-                        <p class="blog-description">Benchmarks BF16 against 4-bit BitsAndBytes NF4 quantization on Google's Gemma 4 12B model to evaluate coding and analytical precision on local hardware.</p>
-                        <p class="blog-date">Oct 05, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="gemma">
+                    <a href="https://medium.com/@lucamassaron/gemma-4-12b-under-the-microscope-bf16-vs-171a6116094a" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/28.jpeg" alt="Gemma 4 12B Under the Microscope: BF16 vs. BitsAndBytes NF4 Quantization" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Oct 05, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/gemma-4-12b-under-the-microscope-bf16-vs-171a6116094a" target="_blank" rel="noopener noreferrer">Gemma 4 12B Under the Microscope: BF16 vs. BitsAndBytes NF4 Quantization for Coding and Data Science</a></h2>
+                        <p class="card-desc">Benchmarks BF16 against 4-bit BitsAndBytes NF4 quantization on Google's Gemma 4 12B model to evaluate coding and analytical precision on local hardware.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemma 4</span><span class="tag-chip">Quantization</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/27.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/the-power-of-embeddings-and-the-nemotron-3-embed-collection-be34e5441444" target="_blank">The Power of Embeddings and the Nemotron-3-Embed Collection</a>
-                        <p class="blog-description">Explores semantic text embeddings and NVIDIA's open Nemotron-3-Embed model collection for high-accuracy retrieval and agentic workflows.</p>
-                        <p class="blog-date">Aug 05, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="agents">
+                    <a href="https://medium.com/@lucamassaron/the-power-of-embeddings-and-the-nemotron-3-embed-collection-be34e5441444" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/27.jpeg" alt="The Power of Embeddings and the Nemotron-3-Embed Collection" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Aug 05, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/the-power-of-embeddings-and-the-nemotron-3-embed-collection-be34e5441444" target="_blank" rel="noopener noreferrer">The Power of Embeddings and the Nemotron-3-Embed Collection</a></h2>
+                        <p class="card-desc">Explores semantic text embeddings and NVIDIA's open Nemotron-3-Embed model collection for high-accuracy retrieval and agentic workflows.</p>
+                        <div class="tag-list"><span class="tag-chip">Embeddings</span><span class="tag-chip">RAG</span><span class="tag-chip">Nemotron</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/26.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/google-antigravity-applied-to-kaggle-tabular-competitions-d224ddd0a086" target="_blank">Google Antigravity applied to Kaggle tabular competitions</a>
-                        <p class="blog-description">Experiments with applying Google Antigravity alongside techniques from The Kaggle Book to automate feature engineering and modeling in Kaggle tabular competitions.</p>
-                        <p class="blog-date">Jul 14, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="kaggle,agents">
+                    <a href="https://medium.com/@lucamassaron/google-antigravity-applied-to-kaggle-tabular-competitions-d224ddd0a086" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/26.png" alt="Google Antigravity applied to Kaggle tabular competitions" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Jul 14, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/google-antigravity-applied-to-kaggle-tabular-competitions-d224ddd0a086" target="_blank" rel="noopener noreferrer">Google Antigravity applied to Kaggle tabular competitions</a></h2>
+                        <p class="card-desc">Experiments with applying Google Antigravity alongside techniques from The Kaggle Book to automate feature engineering and modeling in Kaggle tabular competitions.</p>
+                        <div class="tag-list"><span class="tag-chip">Kaggle</span><span class="tag-chip">Antigravity</span><span class="tag-chip">Tabular</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/25.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/building-a-cardiology-assistant-synthetic-data-and-jax-based-fine-tuning-cfd5890afbb6" target="_blank">Building a Cardiology Assistant: Synthetic Data and JAX-Based Fine-Tuning</a>
-                        <p class="blog-description">Explores specialized medical AI applications using synthetic data and JAX-based fine-tuning to create a high-performance cardiology assistant.</p>
-                        <p class="blog-date">Apr 20, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,jax-tpu">
+                    <a href="https://medium.com/@lucamassaron/building-a-cardiology-assistant-synthetic-data-and-jax-based-fine-tuning-cfd5890afbb6" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/25.png" alt="Building a Cardiology Assistant" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Apr 20, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/building-a-cardiology-assistant-synthetic-data-and-jax-based-fine-tuning-cfd5890afbb6" target="_blank" rel="noopener noreferrer">Building a Cardiology Assistant: Synthetic Data and JAX-Based Fine-Tuning</a></h2>
+                        <p class="card-desc">Explores specialized medical AI applications using synthetic data and JAX-based fine-tuning to create a high-performance cardiology assistant.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">JAX</span><span class="tag-chip">Synthetic Data</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/24.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/hands-on-benchmarks-with-googles-gemma-4-and-why-small-language-models-are-winning-5bca1dac1778" target="_blank">Hands-on Benchmarks with Google's Gemma 4 (and why Small Language Models are winning)</a>
-                        <p class="blog-description">In-depth performance analysis of the Gemma 4 family, demonstrating how small models can outperform larger ones through efficient architecture and specialized training.</p>
-                        <p class="blog-date">Apr 02, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="gemma">
+                    <a href="https://medium.com/@lucamassaron/hands-on-benchmarks-with-googles-gemma-4-and-why-small-language-models-are-winning-5bca1dac1778" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/24.png" alt="Hands-on Benchmarks with Google's Gemma 4" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Apr 02, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/hands-on-benchmarks-with-googles-gemma-4-and-why-small-language-models-are-winning-5bca1dac1778" target="_blank" rel="noopener noreferrer">Hands-on Benchmarks with Google's Gemma 4 (and why Small Language Models are winning)</a></h2>
+                        <p class="card-desc">In-depth performance analysis of the Gemma 4 family, demonstrating how small models can outperform larger ones through efficient architecture and specialized training.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemma 4</span><span class="tag-chip">SLMs</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/23.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/beyond-classification-labels-fine-tuning-gemma-3-1b-it-with-financial-reasoning-part-2-2-ac2cd71d7063" target="_blank">Beyond Classification Labels: Fine-Tuning Gemma 3 1B-IT with Financial Reasoning (part 2/2)</a>
-                        <p class="blog-description">The second part of the series focusing on QLoRA fine-tuning implementation and benchmarks for financial reasoning with Small Language Models.</p>
-                        <p class="blog-date">Mar 20, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma">
+                    <a href="https://medium.com/@lucamassaron/beyond-classification-labels-fine-tuning-gemma-3-1b-it-with-financial-reasoning-part-2-2-ac2cd71d7063" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/23.png" alt="Fine-Tuning Gemma 3 1B-IT with Financial Reasoning Part 2" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Mar 20, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/beyond-classification-labels-fine-tuning-gemma-3-1b-it-with-financial-reasoning-part-2-2-ac2cd71d7063" target="_blank" rel="noopener noreferrer">Beyond Classification Labels: Fine-Tuning Gemma 3 1B-IT with Financial Reasoning (part 2/2)</a></h2>
+                        <p class="card-desc">The second part of the series focusing on QLoRA fine-tuning implementation and benchmarks for financial reasoning with Small Language Models.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Gemma 3</span><span class="tag-chip">QLoRA</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/22.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/beyond-classification-labels-fine-tuning-gemma-3-1b-it-with-financial-reasoning-part-1-2-419902c3fa39" target="_blank">Beyond Classification Labels: Fine-Tuning Gemma 3 1B-IT with Financial Reasoning (part 1/2)</a>
-                        <p class="blog-description">A two-part series on transforming Gemma 3 1B-IT into a specialized financial analyst by training it to provide explicit chain-of-thought reasoning for its predictions.</p>
-                        <p class="blog-date">Mar 18, 2026</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma">
+                    <a href="https://medium.com/@lucamassaron/beyond-classification-labels-fine-tuning-gemma-3-1b-it-with-financial-reasoning-part-1-2-419902c3fa39" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/22.png" alt="Fine-Tuning Gemma 3 1B-IT with Financial Reasoning Part 1" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Mar 18, 2026</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/beyond-classification-labels-fine-tuning-gemma-3-1b-it-with-financial-reasoning-part-1-2-419902c3fa39" target="_blank" rel="noopener noreferrer">Beyond Classification Labels: Fine-Tuning Gemma 3 1B-IT with Financial Reasoning (part 1/2)</a></h2>
+                        <p class="card-desc">A two-part series on transforming Gemma 3 1B-IT into a specialized financial analyst by training it to provide explicit chain-of-thought reasoning for its predictions.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Gemma 3</span><span class="tag-chip">Reasoning</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/19.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/gemma-from-scratch-mastering-llm-implementation-with-jax-and-flax-2de783163f46" target="_blank">Gemma from Scratch: Mastering LLM Implementation with JAX and Flax</a>
-                        <p class="blog-description">Guide on porting Gemma to JAX/Flax, implementing core components like RoPE and GQA to leverage XLA's performance on TPUs and GPUs.</p>
-                        <p class="blog-date">Dec 20, 2025</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="gemma,jax-tpu">
+                    <a href="https://medium.com/@lucamassaron/gemma-from-scratch-mastering-llm-implementation-with-jax-and-flax-2de783163f46" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/19.png" alt="Gemma from Scratch with JAX and Flax" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Dec 20, 2025</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/gemma-from-scratch-mastering-llm-implementation-with-jax-and-flax-2de783163f46" target="_blank" rel="noopener noreferrer">Gemma from Scratch: Mastering LLM Implementation with JAX and Flax</a></h2>
+                        <p class="card-desc">Guide on porting Gemma to JAX/Flax, implementing core components like RoPE and GQA to leverage XLA's performance on TPUs and GPUs.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemma</span><span class="tag-chip">JAX</span><span class="tag-chip">Flax</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/20.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/your-ai-from-scratch-building-a-customised-llm-d28fe750b137" target="_blank">Your AI from Scratch: Building a Customised LLM</a>
-                        <p class="blog-description">Foundational tutorial implementing a Transformer model from zero using PyTorch, demystifying attention, normalization, and embeddings for deep architectural understanding.</p>
-                        <p class="blog-date">Dec 20, 2025</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="gemma">
+                    <a href="https://medium.com/@lucamassaron/your-ai-from-scratch-building-a-customised-llm-d28fe750b137" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/20.png" alt="Your AI from Scratch: Building a Customised LLM" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Dec 20, 2025</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/your-ai-from-scratch-building-a-customised-llm-d28fe750b137" target="_blank" rel="noopener noreferrer">Your AI from Scratch: Building a Customised LLM</a></h2>
+                        <p class="card-desc">Foundational tutorial implementing a Transformer model from zero using PyTorch, demystifying attention, normalization, and embeddings for deep architectural understanding.</p>
+                        <div class="tag-list"><span class="tag-chip">PyTorch</span><span class="tag-chip">Transformers</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/21.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/@lucamassaron/google-colab-vs-code-extension-7d84f55d20e0" target="_blank">Google Colab & VS Code Extension</a>
-                        <p class="blog-description">Workflow guide for connecting local VS Code to Colab's cloud GPUs/TPUs, enhancing productivity with IDE features while using remote hardware.</p>
-                        <p class="blog-date">Nov 13, 2025</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="jax-tpu">
+                    <a href="https://medium.com/@lucamassaron/google-colab-vs-code-extension-7d84f55d20e0" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/21.png" alt="Google Colab &amp; VS Code Extension" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Nov 13, 2025</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/google-colab-vs-code-extension-7d84f55d20e0" target="_blank" rel="noopener noreferrer">Google Colab &amp; VS Code Extension</a></h2>
+                        <p class="card-desc">Workflow guide for connecting local VS Code to Colab's cloud GPUs/TPUs, enhancing productivity with IDE features while using remote hardware.</p>
+                        <div class="tag-list"><span class="tag-chip">Colab</span><span class="tag-chip">VS Code</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/1.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/1fbeb3b41846" target="_blank">Fine-tune Gemma-3–270M for Financial Sentiment Analysis</a>
-                        <p class="blog-description">Demonstrates high-performance financial sentiment analysis using the ultra-lightweight Gemma-3 270M model, highlighting efficiency for resource-constrained on-device AI applications.</p>
-                        <p class="blog-date">Sep 11, 2025</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma">
+                    <a href="https://medium.com/p/1fbeb3b41846" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/1.png" alt="Fine-tune Gemma-3-270M for Financial Sentiment Analysis" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Sep 11, 2025</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/1fbeb3b41846" target="_blank" rel="noopener noreferrer">Fine-tune Gemma-3–270M for Financial Sentiment Analysis</a></h2>
+                        <p class="card-desc">Demonstrates high-performance financial sentiment analysis using the ultra-lightweight Gemma-3 270M model, highlighting efficiency for resource-constrained on-device AI applications.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Gemma 3</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/2.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/66a613352f99" target="_blank">Fine-Tuning Gemma 3 1B for Function Calling: A Step-by-Step Guide</a>
-                        <p class="blog-description">Tutorial on enabling agentic capabilities in Gemma 3 1B via LoRA fine-tuning for structured tool-use and reliable function calling.</p>
-                        <p class="blog-date">Jun 25, 2025</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma,agents">
+                    <a href="https://medium.com/p/66a613352f99" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/2.jpeg" alt="Fine-Tuning Gemma 3 1B for Function Calling" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Jun 25, 2025</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/66a613352f99" target="_blank" rel="noopener noreferrer">Fine-Tuning Gemma 3 1B for Function Calling: A Step-by-Step Guide</a></h2>
+                        <p class="card-desc">Tutorial on enabling agentic capabilities in Gemma 3 1B via LoRA fine-tuning for structured tool-use and reliable function calling.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Gemma 3</span><span class="tag-chip">Agents</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/3.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/d51489521707" target="_blank">Building agents with Gemini 2.5 Pro for the HF Agents Course</a>
-                        <p class="blog-description">Evaluates Gemini 2.5 Pro on the GAIA benchmark, exploring advanced reasoning and long-context windows for complex, multi-step agentic tasks.</p>
-                        <p class="blog-date">Jun 18, 2025</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="agents">
+                    <a href="https://medium.com/p/d51489521707" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/3.jpeg" alt="Building agents with Gemini 2.5 Pro" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Jun 18, 2025</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/d51489521707" target="_blank" rel="noopener noreferrer">Building agents with Gemini 2.5 Pro for the HF Agents Course</a></h2>
+                        <p class="card-desc">Evaluates Gemini 2.5 Pro on the GAIA benchmark, exploring advanced reasoning and long-context windows for complex, multi-step agentic tasks.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemini</span><span class="tag-chip">Agents</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/4.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/805b5b8d87f2" target="_blank">Learning from Kaggle Competitions using Gemini 2.5: AI Mathematical Olympiad — Progress Prize 2</a>
-                        <p class="blog-description">Strategic overview of solving National Olympiad-level math problems using Gemini 2.5, focusing on majority voting and prefix caching techniques.</p>
-                        <p class="blog-date">May 18, 2025</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="agents,kaggle">
+                    <a href="https://medium.com/p/805b5b8d87f2" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/4.jpeg" alt="Learning from Kaggle Competitions using Gemini 2.5" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">May 18, 2025</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/805b5b8d87f2" target="_blank" rel="noopener noreferrer">Learning from Kaggle Competitions using Gemini 2.5: AI Mathematical Olympiad — Progress Prize 2</a></h2>
+                        <p class="card-desc">Strategic overview of solving National Olympiad-level math problems using Gemini 2.5, focusing on majority voting and prefix caching techniques.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemini</span><span class="tag-chip">Kaggle</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/5.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/1a025d2fc75d" target="_blank">Fine-Tuning Gemma 3 1B-IT for Financial Sentiment Analysis: A Step-by-Step Guide</a>
-                        <p class="blog-description">Step-by-step guide for specialized financial sentiment analysis using PEFT/LoRA on the Gemma 3 1B-IT model for domain-specific accuracy.</p>
-                        <p class="blog-date">Mar 25, 2024</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma">
+                    <a href="https://medium.com/p/1a025d2fc75d" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/5.jpeg" alt="Fine-Tuning Gemma 3 1B-IT for Financial Sentiment Analysis" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Mar 25, 2024</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/1a025d2fc75d" target="_blank" rel="noopener noreferrer">Fine-Tuning Gemma 3 1B-IT for Financial Sentiment Analysis: A Step-by-Step Guide</a></h2>
+                        <p class="card-desc">Step-by-step guide for specialized financial sentiment analysis using PEFT/LoRA on the Gemma 3 1B-IT model for domain-specific accuracy.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Gemma 3</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/6.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/f80c219e2059" target="_blank">Training for Reasoning with GRPO — part II (a step by step explanation)</a>
-                        <p class="blog-description">Technical deep-dive into implementing Group Relative Policy Optimization (GRPO) with Gemma 2 2B-IT to teach models explicit reasoning traces.</p>
-                        <p class="blog-date">Mar 7, 2024</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma">
+                    <a href="https://medium.com/p/f80c219e2059" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/6.jpeg" alt="Training for Reasoning with GRPO part II" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Mar 07, 2024</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/f80c219e2059" target="_blank" rel="noopener noreferrer">Training for Reasoning with GRPO — part II (a step by step explanation)</a></h2>
+                        <p class="card-desc">Technical deep-dive into implementing Group Relative Policy Optimization (GRPO) with Gemma 2 2B-IT to teach models explicit reasoning traces.</p>
+                        <div class="tag-list"><span class="tag-chip">GRPO</span><span class="tag-chip">Gemma 2</span><span class="tag-chip">Fine-Tuning</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/7.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/5c94a6d57ec9" target="_blank">A Personal Assistant for knowledge management based on Gemini on Gemini 2.0 and Vertex AI</a>
-                        <p class="blog-description">Building a custom AI assistant using Gemini 2.0 Flash to organize and summarize personal notes and URLs into structured knowledge.</p>
-                        <p class="blog-date">Feb 26, 2024</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="agents">
+                    <a href="https://medium.com/p/5c94a6d57ec9" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/7.jpeg" alt="Personal Assistant with Gemini 2.0 and Vertex AI" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Feb 26, 2024</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/5c94a6d57ec9" target="_blank" rel="noopener noreferrer">A Personal Assistant for knowledge management based on Gemini 2.0 and Vertex AI</a></h2>
+                        <p class="card-desc">Building a custom AI assistant using Gemini 2.0 Flash to organize and summarize personal notes and URLs into structured knowledge.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemini</span><span class="tag-chip">Vertex AI</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/8.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/881e1819f2df" target="_blank">Training for Reasoning with GRPO — part I ( project overview & results)</a>
-                        <p class="blog-description">Research overview of applying GRPO reinforcement learning to Gemma 2 2B-IT, enabling emergent reasoning capabilities in small language models.</p>
-                        <p class="blog-date">Feb 21, 2024</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma">
+                    <a href="https://medium.com/p/881e1819f2df" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/8.jpeg" alt="Training for Reasoning with GRPO part I" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Feb 21, 2024</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/881e1819f2df" target="_blank" rel="noopener noreferrer">Training for Reasoning with GRPO — part I (project overview &amp; results)</a></h2>
+                        <p class="card-desc">Research overview of applying GRPO reinforcement learning to Gemma 2 2B-IT, enabling emergent reasoning capabilities in small language models.</p>
+                        <div class="tag-list"><span class="tag-chip">GRPO</span><span class="tag-chip">Gemma 2</span><span class="tag-chip">Fine-Tuning</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/9.jpeg" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/0b149a6e48ae" target="_blank">Gemma 2 2B learns how to tutor in AI/ML</a>
-                        <p class="blog-description">Shows how to create a specialized AI tutor by fine-tuning Gemma 2 2B on synthetic data generated from technical documentation.</p>
-                        <p class="blog-date">Sep 25, 2023</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma">
+                    <a href="https://medium.com/p/0b149a6e48ae" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/9.jpeg" alt="Gemma 2 2B learns how to tutor in AI/ML" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Sep 25, 2023</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/0b149a6e48ae" target="_blank" rel="noopener noreferrer">Gemma 2 2B learns how to tutor in AI/ML</a></h2>
+                        <p class="card-desc">Shows how to create a specialized AI tutor by fine-tuning Gemma 2 2B on synthetic data generated from technical documentation.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemma 2</span><span class="tag-chip">Fine-Tuning</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/10.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/25c5445f891e" target="_blank">Data Science AI Assistant with Gemma 2b-it: a RAG 101</a>
-                        <p class="blog-description">Bare-metal implementation of Retrieval-Augmented Generation (RAG) using ScaNN and GTE-large to ground Gemma 2B-IT in factual knowledge.</p>
-                        <p class="blog-date">May 9, 2023</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="gemma">
+                    <a href="https://medium.com/p/25c5445f891e" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/10.png" alt="Data Science AI Assistant with Gemma 2b-it: a RAG 101" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">May 09, 2023</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/25c5445f891e" target="_blank" rel="noopener noreferrer">Data Science AI Assistant with Gemma 2b-it: a RAG 101</a></h2>
+                        <p class="card-desc">Bare-metal implementation of Retrieval-Augmented Generation (RAG) using ScaNN and GTE-large to ground Gemma 2B-IT in factual knowledge.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemma</span><span class="tag-chip">RAG</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/11.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/2907b06d2645" target="_blank">Sherlock Holmes Q&A Enhanced with Gemma 2b-it Fine-Tuning</a>
-                        <p class="blog-description">Demonstrates baking niche domain knowledge into Gemma 2B-IT's weights through fine-tuning, serving as an alternative to RAG for specific topics.</p>
-                        <p class="blog-date">Apr 2, 2023</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,gemma">
+                    <a href="https://medium.com/p/2907b06d2645" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/11.png" alt="Sherlock Holmes Q&amp;A Enhanced with Gemma 2b-it Fine-Tuning" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Apr 02, 2023</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/2907b06d2645" target="_blank" rel="noopener noreferrer">Sherlock Holmes Q&amp;A Enhanced with Gemma 2b-it Fine-Tuning</a></h2>
+                        <p class="card-desc">Demonstrates baking niche domain knowledge into Gemma 2B-IT's weights through fine-tuning, serving as an alternative to RAG for specific topics.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemma</span><span class="tag-chip">Fine-Tuning</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/12.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/1ffcf0d0cd71" target="_blank">ML Olympiads: detect hallucinations in LLMs with Google Gemini</a>
-                        <p class="blog-description">Uses Google Gemini as an automated evaluator to detect factual inconsistencies and hallucinations in other LLMs for improved reliability.</p>
-                        <p class="blog-date">Mar 20, 2023</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="agents,kaggle">
+                    <a href="https://medium.com/p/1ffcf0d0cd71" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/12.png" alt="ML Olympiads: detect hallucinations in LLMs with Google Gemini" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Mar 20, 2023</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/1ffcf0d0cd71" target="_blank" rel="noopener noreferrer">ML Olympiads: detect hallucinations in LLMs with Google Gemini</a></h2>
+                        <p class="card-desc">Uses Google Gemini as an automated evaluator to detect factual inconsistencies and hallucinations in other LLMs for improved reliability.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemini</span><span class="tag-chip">Evaluation</span></div>
                     </div>
-                </li>
-                 <li class="blog-entry">
-                    <img src="images/blog/13.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/ecda787a83ab" target="_blank">Higher performance with Gemma</a>
-                        <p class="blog-description">Introductory overview of Google's Gemma models, showcasing their benchmark-surpassing performance and suitability for on-device AI and local development.</p>
-                        <p class="blog-date">Feb 29, 2023</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="gemma">
+                    <a href="https://medium.com/p/ecda787a83ab" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/13.png" alt="Higher performance with Gemma" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Feb 29, 2023</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/ecda787a83ab" target="_blank" rel="noopener noreferrer">Higher performance with Gemma</a></h2>
+                        <p class="card-desc">Introductory overview of Google's Gemma models, showcasing their benchmark-surpassing performance and suitability for on-device AI and local development.</p>
+                        <div class="tag-list"><span class="tag-chip">Gemma</span><span class="tag-chip">SLMs</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/14.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/5c347e9d5a13" target="_blank">Fine-tuning a large language model on Kaggle Notebooks for solving real-world tasks — part 5: saving your work for reusing</a>
-                        <p class="blog-description">Concluding guide on merging LoRA weights, managing GPU memory, and saving models for production deployment after fine-tuning on Kaggle.</p>
-                        <p class="blog-date">Feb 15, 2023</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,kaggle">
+                    <a href="https://medium.com/p/5c347e9d5a13" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/14.png" alt="Fine-tuning a large language model on Kaggle Notebooks part 5" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Feb 15, 2023</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/5c347e9d5a13" target="_blank" rel="noopener noreferrer">Fine-tuning a large language model on Kaggle Notebooks — part 5: saving your work for reusing</a></h2>
+                        <p class="card-desc">Concluding guide on merging LoRA weights, managing GPU memory, and saving models for production deployment after fine-tuning on Kaggle.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Kaggle</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/15.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/513629a55ac7" target="_blank">Fine-tuning a large language model on Kaggle Notebooks for solving real-world tasks — part 4 (LLama 2 strikes back)</a>
-                        <p class="blog-description">Advanced optimization techniques for conversational fine-tuning, focusing on chat formats and strategic layer selection for better parameter efficiency.</p>
-                        <p class="blog-date">Dec 15, 2022</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,kaggle">
+                    <a href="https://medium.com/p/513629a55ac7" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/15.png" alt="Fine-tuning a large language model on Kaggle Notebooks part 4" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Dec 15, 2022</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/513629a55ac7" target="_blank" rel="noopener noreferrer">Fine-tuning a large language model on Kaggle Notebooks — part 4 (Llama 2 strikes back)</a></h2>
+                        <p class="card-desc">Advanced optimization techniques for conversational fine-tuning, focusing on chat formats and strategic layer selection for better parameter efficiency.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Kaggle</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/16.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/f15228f1c2a2" target="_blank">Fine-tuning a large language model on Kaggle Notebooks for solving real-world tasks — part 3</a>
-                        <p class="blog-description">Adapts the fine-tuning workflow to Mistral 7B and Phi-2, demonstrating high performance on financial tasks with smaller, efficient models.</p>
-                        <p class="blog-date">Nov 15, 2022</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,kaggle">
+                    <a href="https://medium.com/p/f15228f1c2a2" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/16.png" alt="Fine-tuning a large language model on Kaggle Notebooks part 3" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Nov 15, 2022</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/f15228f1c2a2" target="_blank" rel="noopener noreferrer">Fine-tuning a large language model on Kaggle Notebooks — part 3</a></h2>
+                        <p class="card-desc">Adapts the fine-tuning workflow to Mistral 7B and Phi-2, demonstrating high performance on financial tasks with smaller, efficient models.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Kaggle</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/17.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/p/f642e6149232" target="_blank">Fine-tuning a large language model on Kaggle Notebooks for solving real-world tasks — part 2</a>
-                        <p class="blog-description">Practical tutorial on the end-to-end pipeline for financial sentiment analysis using Llama 2 7B on Kaggle's free GPU resources.</p>
-                        <p class="blog-date">Oct 15, 2022</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,kaggle">
+                    <a href="https://medium.com/p/f642e6149232" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/17.png" alt="Fine-tuning a large language model on Kaggle Notebooks part 2" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Oct 15, 2022</div>
+                        <h2 class="card-title"><a href="https://medium.com/p/f642e6149232" target="_blank" rel="noopener noreferrer">Fine-tuning a large language model on Kaggle Notebooks — part 2</a></h2>
+                        <p class="card-desc">Practical tutorial on the end-to-end pipeline for financial sentiment analysis using Llama 2 7B on Kaggle's free GPU resources.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Kaggle</span></div>
                     </div>
-                </li>
-                <li class="blog-entry">
-                    <img src="images/blog/18.png" alt="Thumbnail" class="blog-thumbnail">
-                    <div class="blog-info">
-                        <a href="https://medium.com/me/stats/post/6233b0851998" target="_blank">Finetuning a large language model on Kaggle Notebooks for solving real-world tasks — part 1</a>
-                        <p class="blog-description">Theoretical foundation for LLM fine-tuning, explaining QLoRA and PEFT as solutions for adapting large models with limited hardware.</p>
-                        <p class="blog-date">Sep 15, 2022</p>
+                </article>
+
+                <article class="card" data-filter-item data-tags="fine-tuning,kaggle">
+                    <a href="https://medium.com/@lucamassaron/finetuning-a-large-language-model-on-kaggle-notebooks-for-solving-real-world-tasks-part-1-6233b0851998" target="_blank" rel="noopener noreferrer" class="card-media">
+                        <img src="images/blog/18.png" alt="Finetuning a large language model on Kaggle Notebooks part 1" loading="lazy">
+                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Sep 15, 2022</div>
+                        <h2 class="card-title"><a href="https://medium.com/@lucamassaron/finetuning-a-large-language-model-on-kaggle-notebooks-for-solving-real-world-tasks-part-1-6233b0851998" target="_blank" rel="noopener noreferrer">Finetuning a large language model on Kaggle Notebooks — part 1</a></h2>
+                        <p class="card-desc">Theoretical foundation for LLM fine-tuning, explaining QLoRA and PEFT as solutions for adapting large models with limited hardware.</p>
+                        <div class="tag-list"><span class="tag-chip">Fine-Tuning</span><span class="tag-chip">Kaggle</span></div>
                     </div>
-                </li>
-            </ul>
-        </main>
-    </div>
+                </article>
+            </div>
+
+            <div class="empty-state" data-filter-empty hidden>
+                No articles match your current filter. Try clearing the search or selecting "All".
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <p class="footer-copy">&copy; 2026 Luca Massaron · Data Scientist, Author &amp; Kaggle Grandmaster</p>
+            <div class="footer-socials" aria-label="Social links">
+                <a href="https://github.com/lmassaron" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/lmassaron/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="https://www.kaggle.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Kaggle" title="Kaggle">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>
+                </a>
+                <a href="https://medium.com/@lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                </a>
+                <a href="https://x.com/lucamassaron" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://scholar.google.com/citations?hl=it&user=0fD-fCIAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js" defer></script>
 </body>
 </html>
